@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SALTY STUDIO — AI-видео, оживление 3D-рендеров и Reels для стройки и интерьеров</title>
+  <meta name="description" content="Кино о вашем объекте до начала стройки. Оживление 3D-рендеров, видео-облеты домов, фотореалистичные Reels и таймлапсы для строительных компаний, дизайнеров интерьеров, бань и мебели за 1–3 дня." />
+  <link rel="canonical" href="https://saltystudio.ru/" />
+  <meta name="yandex-verification" content="0b06d3d1c9752ad6" />
+  <meta name="theme-color" content="#F5F5F2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="SALTY STUDIO" />
+  <meta property="og:title" content="SALTY STUDIO — AI Reels для бизнеса" />
+  <meta property="og:description" content="Фотореалистичные ролики 9:16 и таймлапсы До/После за 2–4 дня от 2 500 ₽. Бесплатный тест до 10 сек." />
+  <meta property="og:url" content="https://saltystudio.ru/" />
+  <meta property="og:image" content="https://saltystudio.ru/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SALTY STUDIO — AI Reels для бизнеса" />
+  <meta name="twitter:description" content="Фотореалистичные ролики 9:16 и таймлапсы До/После за 2–4 дня от 2 500 ₽. Бесплатный тест до 10 сек." />
+  <meta name="twitter:image" content="https://saltystudio.ru/assets/og-cover.jpg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=4" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=4" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115082069', 'ym');
+
+    ym(115082069, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115082069" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SALTY STUDIO",
+    "url": "https://saltystudio.ru/",
+    "image": "https://saltystudio.ru/assets/og-cover.jpg",
+    "description": "AI-видеопродакшен: оживление 3D-рендеров, видео-облеты домов, таймлапсы строительства и Reels для дизайнеров интерьеров, архитекторов, строительных компаний, бань и мебельных производств.",
+    "priceRange": "от 2 500 ₽",
+    "sameAs": ["https://t.me/saltybar"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Cinematic Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">SALTY STUDIO</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+      <div class="preloader-meta mono">
+        <span>AI-ВИДЕОПРОДАКШЕН</span>
+        <span id="preloaderTimecode">00:00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Lusion-style Fluid Light Field Canvas -->
+  <canvas class="ambient-dust" id="ambientDust" aria-hidden="true"></canvas>
+
+  <!-- Monopo-style Breathing Ambient Orbs + Gallery Cursor Aura -->
+  <div class="monopo-orbs" aria-hidden="true">
+    <div class="monopo-orb orb-1"></div>
+    <div class="monopo-orb orb-2"></div>
+  </div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"><span>↔ ТЯНИТЕ</span></div>
+
+  <!-- ================= FLOATING HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">SALTY STUDIO</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <span class="nav-pill-bg" id="navPillBg" aria-hidden="true"></span>
+        <a href="#top">Шоурил</a>
+        <a href="#before-after">До / После</a>
+        <a href="#portfolio">Кейсы<span class="nav-count">19</span></a>
+        <a href="#pricing">Прайс</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему (Светлая / Тёмная)" title="Переключить тему">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="https://t.me/saltybar" target="_blank" rel="noopener" class="glass-tg-pill">
+          @saltybar
+        </a>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="#top">Шоурил <span class="mono">00</span></a>
+      <a href="#before-after">До / После <span class="mono">01</span></a>
+      <a href="#niches">Ниши <span class="mono">02</span></a>
+      <a href="#portfolio">Кейсы <span class="mono">19</span></a>
+      <a href="#comparison">Преимущества <span class="mono">04</span></a>
+      <a href="#pricing">Прайс <span class="mono">06</span></a>
+      <a href="#faq">Вопросы <span class="mono">07</span></a>
+    </div>
+    <a href="https://t.me/saltybar" target="_blank" rel="noopener" class="btn btn-gold" style="width: 100%;">
+      Написать в Telegram @saltybar ↗
+    </a>
+  </div>
+
+  <!-- ================= FULL-BLEED CINEMA HERO ================= -->
+  <main id="top">
+    <section class="cinema-hero">
+      <!-- 4 Crossfading Full-Screen Background Chapters -->
+      <div class="cinema-bg-stack" aria-hidden="true">
+        <div class="cinema-bg-layer active">
+          <video autoplay muted loop playsinline poster="assets/cinema_bg/ch1_villa.jpg">
+            <source src="assets/cinema_bg/ch1_villa.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="cinema-bg-layer">
+          <video muted loop playsinline preload="none" poster="assets/cinema_bg/ch2_fachwerk.jpg">
+            <source src="assets/cinema_bg/ch2_fachwerk.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="cinema-bg-layer">
+          <video muted loop playsinline preload="none" poster="assets/cinema_bg/ch3_banya.jpg">
+            <source src="assets/cinema_bg/ch3_banya.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="cinema-bg-layer">
+          <video muted loop playsinline preload="none" poster="assets/cinema_bg/ch4_interior.jpg">
+            <source src="assets/cinema_bg/ch4_interior.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div class="cinema-vignette"></div>
+
+      <!-- Director's Camera Viewfinder HUD (Subtle Cinema Corners + Live Timecode) -->
+      <div class="cinema-hud" aria-hidden="true">
+        <span class="hud-corner tl"></span>
+        <span class="hud-corner tr"></span>
+        <span class="hud-corner bl"></span>
+        <span class="hud-corner br"></span>
+        <div class="hud-meta hud-tl mono"><span class="hud-rec"></span>REC <span id="heroLiveTc">00:00:00:00</span></div>
+        <div class="hud-meta hud-tr mono"><span class="avax-live-dot"></span>СВОБОДНЫ СЛОТЫ · 9:16 CINEMA</div>
+      </div>
+
+      <!-- Center Monumental Title -->
+      <div class="hero-center">
+        <div class="hero-kicker mono">
+          <span class="dot"></span>
+          AI-ВИДЕОПРОДАКШЕН · 9:16 FULL HD · РФ И СНГ
+        </div>
+
+        <h1 class="hero-display">
+          Кино о вашем объекте
+          <span class="serif-accent">до начала стройки</span>
+        </h1>
+
+        <p class="hero-sub">
+          Фотореалистичные Reels, таймлапсы строительства и трансформации интерьеров по вашим фото и планировкам — без съёмочной группы и месяцев ожидания.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="play-reel-btn btn-magnetic" id="heroPlayBtn" data-case-id="02-pond-villa">
+            <span>▶</span>
+            <span>Смотреть со звуком</span>
+            <span style="opacity: 0.7;" id="heroPlayMeta">Вилла у пруда · 00:39</span>
+          </button>
+          <a href="#pricing" class="btn btn-gold btn-magnetic">Смотреть прайс</a>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Glass Chapter Dock -->
+      <div class="chapter-dock-wrap">
+        <div class="chapter-dock" id="chapterDock" role="tablist" aria-label="Главы шоурила">
+          <button type="button" class="chapter-card active" role="tab">
+            <img src="assets/posters/02-pond-villa.jpg" alt="Вилла у пруда" />
+            <div class="chapter-card-overlay">
+              <span class="chapter-num">01</span>
+              <span class="chapter-name">Вилла у пруда</span>
+              <div class="chapter-bar"><div class="chapter-bar-fill"></div></div>
+            </div>
+          </button>
+
+          <button type="button" class="chapter-card" role="tab">
+            <img src="assets/posters/03-fachwerk.jpg" alt="Фахверк" />
+            <div class="chapter-card-overlay">
+              <span class="chapter-num">02</span>
+              <span class="chapter-name">Фахверк</span>
+              <div class="chapter-bar"><div class="chapter-bar-fill"></div></div>
+            </div>
+          </button>
+
+          <button type="button" class="chapter-card" role="tab">
+            <img src="assets/posters/15-craft-zapah.jpg" alt="Бани и кело" />
+            <div class="chapter-card-overlay">
+              <span class="chapter-num">03</span>
+              <span class="chapter-name">Бани и кело</span>
+              <div class="chapter-bar"><div class="chapter-bar-fill"></div></div>
+            </div>
+          </button>
+
+          <button type="button" class="chapter-card" role="tab">
+            <img src="assets/posters/10-dark-loft.jpg" alt="Интерьеры" />
+            <div class="chapter-card-overlay">
+              <span class="chapter-num">04</span>
+              <span class="chapter-name">Интерьеры</span>
+              <div class="chapter-bar"><div class="chapter-bar-fill"></div></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <div class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-val" data-count-to="75" data-suffix="+">75+</div>
+          <div class="metric-lbl">Готовых вертикальных роликов 9:16</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">2–4 дня</div>
+          <div class="metric-lbl">От фото объекта до готового видео</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val" data-prefix="от " data-count-to="2500" data-suffix=" ₽" data-sep=" ">от 2 500 ₽</div>
+          <div class="metric-lbl">Входной прайс за короткий хук</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val" data-prefix="×" data-count-to="10">×10</div>
+          <div class="metric-lbl">Дешевле классической видеосъёмки</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REJOUICE-style Kinetic Marquee Ribbon -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Таймлапсы стройки</span><span class="m-dot">✦</span>
+          <span class="serif-italic">До / После</span><span class="m-dot">✦</span>
+          <span>Интерьеры 9:16</span><span class="m-dot">✦</span>
+          <span class="serif-italic">Готово за 2–4 дня</span><span class="m-dot">✦</span>
+          <span>Бани и дерево</span><span class="m-dot">✦</span>
+          <span class="serif-italic">Без съёмочной группы</span><span class="m-dot">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>Таймлапсы стройки</span><span class="m-dot">✦</span>
+          <span class="serif-italic">До / После</span><span class="m-dot">✦</span>
+          <span>Интерьеры 9:16</span><span class="m-dot">✦</span>
+          <span class="serif-italic">Готово за 2–4 дня</span><span class="m-dot">✦</span>
+          <span>Бани и дерево</span><span class="m-dot">✦</span>
+          <span class="serif-italic">Без съёмочной группы</span><span class="m-dot">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 01. BEFORE / AFTER ================= -->
+    <section class="section" id="before-after">
+      <div class="starknet-aurora starknet-aurora-ba" aria-hidden="true"></div>
+      <div class="kinetic-watermark" data-wm-dir="-1" aria-hidden="true">SALTY STUDIO · CINEMA · BEFORE / AFTER ·</div>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker mono">01 / ИНТЕРАКТИВНОЕ ДО → ПОСЛЕ</div>
+            <h2 class="section-title">
+              Фиксация камеры <span class="serif-italic">до миллиметра</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Потяните шторку влево или вправо. В каждом ролике мы сохраняем геометрию участка и ракурс — зритель верит в реальность трансформации с первой секунды.
+          </p>
+        </div>
+
+        <div class="ba-layout reveal">
+          <div>
+            <div class="ba-tabs" id="baTabs"></div>
+            <h3 class="ba-info-title" id="baTitle"></h3>
+            <p class="ba-info-desc" id="baDesc"></p>
+            <div class="ba-specs" id="baSpecs"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="btn btn-gold btn-sm" id="baOpenCaseBtn">
+                Смотреть полный ролик со звуком ▶
+              </button>
+              <a href="#final-cta" class="btn btn-outline btn-sm">
+                Бесплатный тест до 10 сек
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="ba-stage"
+            id="baStage"
+            tabindex="0"
+            role="slider"
+            aria-label="Сравнение До и После"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          >
+            <img class="ba-img" id="baBeforeImg" src="" alt="До" />
+            <div class="ba-after-wrap" id="baAfterWrap">
+              <img class="ba-img" id="baAfterImg" src="" alt="После" />
+            </div>
+            <div class="ba-divider" id="baDivider">
+              <div class="ba-knob" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8L22 12L18 16"/><path d="M6 8L2 12L6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="ba-hint" id="baHint">Потяните ползунок</div>
+            <span class="ba-badge ba-badge-before" id="baBeforeBadge">ДО</span>
+            <span class="ba-badge ba-badge-after" id="baAfterBadge">ПОСЛЕ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02. NICHES ================= -->
+    <section class="section section-alt" id="niches">
+      <canvas class="dot-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker mono">02 / КОМУ ПОДХОДИТ</div>
+            <h2 class="section-title">
+              Ниши, где видео <span class="serif-italic">продаёт сразу</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Лучше всего формат работает там, где клиенту важно увидеть будущий результат глазами — до оплаты и начала работ.
+          </p>
+        </div>
+
+        <div class="niches-grid reveal">
+          <div class="niche-card">
+            <span class="niche-num">01</span>
+            <h3 class="niche-title">Строительство домов</h3>
+            <p class="niche-desc">Таймлапсы стройки с котлована, облёты участков, фахверк, каркасники, брус, модульные дома и 3D-разрезы планировок.</p>
+          </div>
+          <div class="niche-card">
+            <span class="niche-num">02</span>
+            <h3 class="niche-title">Бани, срубы и SPA</h3>
+            <p class="niche-desc">Атмосферные ролики про дерево, ручную рубку, парные, чаны и загородные зоны отдыха с живой фактурой.</p>
+          </div>
+          <div class="niche-card">
+            <span class="niche-num">03</span>
+            <h3 class="niche-title">Дизайн интерьеров и ремонт</h3>
+            <p class="niche-desc">Трансформации «бетон → готовый ремонт», смена 8 стилей в одном ракурсе и лайфстайл-сценарии жизни в интерьере.</p>
+          </div>
+          <div class="niche-card">
+            <span class="niche-num">04</span>
+            <h3 class="niche-title">Мебель и кухни на заказ</h3>
+            <p class="niche-desc">Показ сборки, фактуры фасадов, резной классики и вау-хуки для охватов в Reels, Shorts и VK Клипах.</p>
+          </div>
+          <div class="niche-card">
+            <span class="niche-num">05</span>
+            <h3 class="niche-title">Предметный дизайн и свет</h3>
+            <p class="niche-desc">Точная 3D-геометрия вашего товара — светильники, декор, мебель — вписанная в фотореалистичный интерьер.</p>
+          </div>
+          <div class="niche-card">
+            <span class="niche-num">06</span>
+            <h3 class="niche-title">Недвижимость и медиа</h3>
+            <p class="niche-desc">Презентации ЖК, визуальная реконструкция архитектуры и сюжетный документальный сторителлинг для брендов и каналов.</p>
+          </div>
+        </div>
+
+        <div class="niches-other-bar reveal">
+          <p class="niches-other-text">
+            <span>Работаем и над другими нишами и форматами.</span> Если у вас нестандартный продукт, услуга или своя идея ролика — напишите в Telegram, обсудим задачу и покажем варианты реализации.
+          </p>
+          <a href="https://t.me/saltybar" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Обсудить свой формат в @saltybar ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. 19 CASES PORTFOLIO ================= -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker mono">03 / ИЗБРАННЫЙ АРХИВ · 19 КЕЙСОВ</div>
+            <h2 class="section-title">
+              Работы, которые <span class="serif-italic">останавливают ленту</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Наведите курсор для превью или нажмите на любую карточку, чтобы открыть полноэкранный просмотр со звуком и задачей клиента.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="tablist"></div>
+        <div class="cases-grid" id="casesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 04. COMPARISON & STUDIO ================= -->
+    <section class="section section-alt" id="comparison">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker mono">04 / ЭКОНОМИКА И ПОДХОД</div>
+            <h2 class="section-title">
+              Почему бизнес переходит <span class="serif-italic">на AI-видео</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            В стройке и интерьерах самый сильный контент — это динамика «до/после». Вживую её приходится ждать месяцами; с AI вы запускаете рекламу уже на этой неделе.
+          </p>
+        </div>
+
+        <div class="compare-table celestia-frame reveal">
+          <div class="compare-row compare-head">
+            <div>Параметр</div>
+            <div>Классическая видеосъёмка</div>
+            <div class="col-ai">SALTY STUDIO (AI-продакшен)</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-param">Срок до готового ролика</div>
+            <div class="compare-classic">От 2 недель до 6 месяцев (пока достроится объект)</div>
+            <div class="compare-ai">2–4 дня от получения фото участка, чертежа или 3D-рендера</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-param">Бюджет на 1 ролик</div>
+            <div class="compare-classic">80 000 – 250 000 ₽ (оператор, дрон, свет, выезды, монтаж)</div>
+            <div class="compare-ai">От 2 500 ₽ за хук / 4 000 – 6 000+ ₽ за флагманский Reels под ключ</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-param">Погода, грязь и логистика</div>
+            <div class="compare-classic">Серые тучи, мусор на участке, перенос съёмок из-за дождя</div>
+            <div class="compare-ai">Идеальный золотой час, чистый участок и сочный цвет в любое время года</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-param">Продажа до сдачи объекта</div>
+            <div class="compare-classic">Невозможно снять то, чего ещё нет — остаются сухие рендеры</div>
+            <div class="compare-ai">Показываем готовый дом, свет в окнах и жизнь в интерьере до котлована</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-param">Тестирование гипотез в рекламе</div>
+            <div class="compare-classic">1 ролик на весь сезон — дорого переснимать под разные офферы</div>
+            <div class="compare-ai">Запускаем 3–10 разных сценариев в месяц для стабильного потока заявок</div>
+          </div>
+        </div>
+
+        <!-- About / Why convenient -->
+        <div class="studio-pillars celestia-frame reveal">
+          <div class="pillar-card">
+            <div class="pillar-kicker">Без наценки агентства</div>
+            <h3 class="pillar-title">Работаете напрямую с автором</h3>
+            <p class="pillar-desc">Вы общаетесь напрямую с тем, кто делает ваш ролик — без менеджеров-посредников, сломанного телефона и лишних переплат.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-kicker">Точность объекта</div>
+            <h3 class="pillar-title">Фиксация реальной геометрии</h3>
+            <p class="pillar-desc">Мы сохраняем ваш фасад, планировку, материалы и ракурс — зритель видит именно ваш продукт, а не случайную картинку.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-kicker">Спокойный процесс</div>
+            <h3 class="pillar-title">Быстрая связь и чёткие сроки</h3>
+            <p class="pillar-desc">Согласуем кадры до анимации, держим в курсе на каждом этапе и сдаём готовые ролики точно в срок без срывов графика.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. PROCESS & START REQUIREMENTS ================= -->
+    <section class="section" id="process">
+      <canvas class="dot-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker mono">05 / КАК МЫ РАБОТАЕМ</div>
+            <h2 class="section-title">
+              Прозрачный цикл <span class="serif-italic">без сюрпризов</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Ключевые кадры утверждаются до анимации, поэтому финальный результат совпадает с ожиданиями на 100%.
+          </p>
+        </div>
+
+        <!-- Clean Silk Wave Route (Perfect 1:1 HTML Nodes + Smooth SVG Curve) -->
+        <div class="process-branch-wrap reveal" id="processBranch" aria-hidden="true">
+          <svg class="process-branch-svg" viewBox="0 0 1200 100" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="branchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#A6411F" />
+                <stop offset="50%" stop-color="#C8552E" />
+                <stop offset="100%" stop-color="#E67A52" />
+              </linearGradient>
+              <linearGradient id="waveAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C8552E" stop-opacity="0.11" />
+                <stop offset="100%" stop-color="#C8552E" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ambient gradient ribbon under the wave -->
+            <path class="branch-area" d="M 0 64 C 60 64, 96 64, 144 64 C 248 64, 344 26, 448 26 C 552 26, 648 66, 752 66 C 856 66, 952 28, 1056 28 C 1110 28, 1152 28, 1200 28 L 1200 100 L 0 100 Z" />
+
+            <!-- Base subtle guide wave -->
+            <path class="branch-track" d="M 0 64 C 60 64, 96 64, 144 64 C 248 64, 344 26, 448 26 C 552 26, 648 66, 752 66 C 856 66, 952 28, 1056 28 C 1110 28, 1152 28, 1200 28" />
+
+            <!-- Active scroll-drawn terracotta silk wave -->
+            <path class="branch-fill" id="branchFill" d="M 0 64 C 60 64, 96 64, 144 64 C 248 64, 344 26, 448 26 C 552 26, 648 66, 752 66 C 856 66, 952 28, 1056 28 C 1110 28, 1152 28, 1200 28" />
+          </svg>
+
+          <!-- 4 Perfectly Round HTML Nodes (Never Stretched) -->
+          <div class="wave-pin" data-node="0" style="left: 12%; top: 64%;"><span></span></div>
+          <div class="wave-pin" data-node="1" style="left: 37.33%; top: 26%;"><span></span></div>
+          <div class="wave-pin" data-node="2" style="left: 62.67%; top: 66%;"><span></span></div>
+          <div class="wave-pin" data-node="3" style="left: 88%; top: 28%;"><span></span></div>
+        </div>
+
+        <div class="process-grid reveal" id="processGrid">
+          <div class="process-step" data-wave-step="0">
+            <div class="step-head"><span class="step-num">01</span><span class="step-time">15 мин</span></div>
+            <div>
+              <h3 class="step-title">Бриф и исходники</h3>
+              <p class="step-desc">Присылаете фото объекта, планировки, сайт или референсы — на их основе составляем понятное ТЗ (если его ещё нет) и фиксируем цель ролика.</p>
+            </div>
+          </div>
+          <div class="process-step" data-wave-step="1">
+            <div class="step-head"><span class="step-num">02</span><span class="step-time">День 1</span></div>
+            <div>
+              <h3 class="step-title">Сценарий и ключевые кадры</h3>
+              <p class="step-desc">Пишем сильный хук первых 2 секунд и собираем фотореалистичную раскадровку. Вы утверждаете визуал до запуска анимации.</p>
+            </div>
+          </div>
+          <div class="process-step" data-wave-step="2">
+            <div class="step-head"><span class="step-num">03</span><span class="step-time">День 2–3</span></div>
+            <div>
+              <h3 class="step-title">Анимация, монтаж и звук</h3>
+              <p class="step-desc">Оживляем сцены с физикой камеры, добавляем дикторскую озвучку, объёмный саунд-дизайн и аккуратные титры.</p>
+            </div>
+          </div>
+          <div class="process-step" data-wave-step="3">
+            <div class="step-head"><span class="step-num">04</span><span class="step-time">День 3–4</span></div>
+            <div>
+              <h3 class="step-title">Сдача 9:16 под все площадки</h3>
+              <p class="step-desc">Получаете чистый файл для Instagram Reels, YouTube Shorts, VK Клипов, Telegram и рекламы.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Layers Fan + Start Requirements -->
+        <div class="start-showcase reveal">
+          <div class="start-reqs">
+            <div class="start-reqs-head">
+              <h3 class="start-reqs-title">Что нужно от вас для старта</h3>
+              <span class="start-reqs-sub">Достаточно минимума — профсъёмка не нужна</span>
+            </div>
+            <div class="start-reqs-grid">
+              <div>
+                <div class="req-item-title">1–3 фото даже с телефона</div>
+                <p class="req-item-desc">Пустой участок, бетонная коробка, готовый фасад или предмет мебели — любого качества, чтобы понять геометрию.</p>
+              </div>
+              <div>
+                <div class="req-item-title">Ссылка на сайт или 2D-планировка</div>
+                <p class="req-item-desc">Подойдут эскизы, скриншоты проектов, каталог на сайте или старые рендеры, которые хочется оживить.</p>
+              </div>
+              <div>
+                <div class="req-item-title">Нет ТЗ? Соберём вместе</div>
+                <p class="req-item-desc">Достаточно сказать, что продаёте — сами предложим рабочие заходы, хуки и структуру ролика под вашу нишу.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Fan Deck -->
+          <div class="fan-deck-card" id="fanDeckCard">
+            <div class="fan-deck-head">
+              <span class="mono" style="color: var(--gold);">3D-СЛОИ ПРОДАКШЕНА</span>
+              <span class="mono" style="color: var(--ink-muted); font-size: 10px;">НАВЕДИТЕ ДЛЯ РАСКРЫТИЯ</span>
+            </div>
+            <div class="fan-deck" aria-label="Слои создания AI-ролика">
+              <div class="fan-layer fan-layer-1">
+                <img src="assets/ba/pond_before.jpg" alt="Слой 1: исходный участок" />
+                <span class="fan-badge mono">01 · ФОТО УЧАСТКА</span>
+              </div>
+              <div class="fan-layer fan-layer-2">
+                <img src="assets/ba/shader_after.jpg" alt="Слой 2: свет и геометрия" />
+                <span class="fan-badge mono">02 · ГЕОМЕТРИЯ И СВЕТ</span>
+              </div>
+              <div class="fan-layer fan-layer-3">
+                <img src="assets/ba/pond_after.jpg" alt="Слой 3: готовый кадр виллы" />
+                <span class="fan-badge mono">03 · ФИНАЛ 9:16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. PRICING ================= -->
+    <section class="section section-alt" id="pricing">
+      <canvas class="dot-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker mono">06 / ФОРМАТЫ И СТОИМОСТЬ</div>
+            <h2 class="section-title">
+              Пакеты и <span class="serif-italic">стоимость</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Можно зайти с одного ролика или пробного пакета из 3 видео с выгодой, а затем перейти на ежемесячный поток со скидкой 20%.
+          </p>
+        </div>
+
+        <div class="packages-grid reveal">
+          <div class="pkg-card">
+            <div>
+              <span class="pkg-badge">Быстрый старт · −2 000 ₽</span>
+              <h3 class="pkg-name">Тест-драйв</h3>
+              <p class="pkg-desc">Пробный пакет для нового клиента: проверяем 3 разных формата на вашей аудитории дешевле, чем по отдельности (10 500 ₽).</p>
+              <div class="pkg-price">
+                8 500 ₽
+                <small>3 ролика · ~2 800 ₽ за видео</small>
+              </div>
+              <ul class="pkg-list">
+                <li>1 короткий виральный хук (До → После)</li>
+                <li>2 полноценных AI-Reels (25–40 сек)</li>
+                <li>Согласование ключевых кадров до анимации</li>
+                <li>Озвучка, саунд-дизайн, титры и 1 круг правок</li>
+              </ul>
+            </div>
+            <a
+              href="https://t.me/saltybar"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+            >
+              Заказать тест-драйв ↗
+            </a>
+          </div>
+
+          <div class="pkg-card featured">
+            <div>
+              <span class="pkg-badge">Выбор бизнеса · −20%</span>
+              <h3 class="pkg-name">Поток контента</h3>
+              <p class="pkg-desc">Системный выпуск 10 полноценных роликов в месяц для стабильного роста охватов и заявок в стройке, ремонте и недвижимости.</p>
+              <div class="pkg-price">
+                32 000 ₽
+                <small>10 полноценных роликов / мес · 3 200 ₽ за видео</small>
+              </div>
+              <ul class="pkg-list">
+                <li>10 полноценных AI-Reels (таймлапсы, До/После, экспертные)</li>
+                <li>Разработка контент-плана и сценариев</li>
+                <li>Приоритет в производстве и ритмичная сдача</li>
+                <li>Адаптация концовок под ваши акции и кодовые слова</li>
+              </ul>
+            </div>
+            <a
+              href="https://t.me/saltybar"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-gold"
+            >
+              Обсудить пакет на 10 роликов ↗
+            </a>
+          </div>
+
+          <div class="pkg-card">
+            <div>
+              <span class="pkg-badge">Разовая задача</span>
+              <h3 class="pkg-name">Флагманский ролик</h3>
+              <p class="pkg-desc">Один сильный имиджевый или рекламный ролик в закреп профиля, на сайт или в рекламу.</p>
+              <div class="pkg-price">
+                от 4 000 ₽
+                <small>короткие хуки 7–15 сек — от 2 500 ₽</small>
+              </div>
+              <ul class="pkg-list">
+                <li>Таймлапс стройки или 3D-разрез планировки</li>
+                <li>Сюжетный сторителлинг до 60–90 сек (от 6 000 ₽)</li>
+                <li>1 бесплатный круг правок в рамках ТЗ</li>
+                <li>Сдача готового мастера за 2–4 дня</li>
+              </ul>
+            </div>
+            <a
+              href="https://t.me/saltybar"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+            >
+              Обсудить 1 ролик ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07. FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container faq-layout reveal">
+        <div>
+          <div class="section-kicker mono">07 / ЧАСТЫЕ ВОПРОСЫ</div>
+          <h2 class="section-title" style="margin-bottom: 18px;">
+            Детали работы <span class="serif-italic">до старта</span>
+          </h2>
+          <p class="section-lead" style="justify-self: start; margin-bottom: 28px;">
+            Если у вас нестандартный объект, сложная ниша или нужен подрядчик для агентства — напишите напрямую в Telegram.
+          </p>
+          <a href="https://t.me/saltybar" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Задать вопрос
+          </a>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ================= 07. FINAL CTA & FOOTER ================= -->
+    <footer class="final-cta" id="final-cta">
+      <div class="starknet-aurora" aria-hidden="true"></div>
+      <div class="kinetic-watermark" data-wm-dir="1" aria-hidden="true">SALTY STUDIO · AI REELS · CINEMA ·</div>
+      <div class="container">
+        <div class="final-cta-box celestia-frame reveal">
+          <div>
+            <div class="section-kicker mono">БЕСПЛАТНЫЙ ТЕСТ</div>
+            <h2 class="final-title">
+              Сделаем тестовое видео —
+              <span class="serif-italic">до 10 секунд бесплатно</span>
+            </h2>
+          </div>
+
+          <div class="final-right">
+            <p>
+              Отправьте в Telegram фотографию участка, дома, комнаты или ссылку на ваш проект. Сделаем короткое тестовое видео (до 10 сек) бесплатно, чтобы вы увидели качество до оплаты, и предложим рабочие сценарии.
+            </p>
+            <div class="final-btns final-btns-stack">
+              <a
+                href="https://t.me/saltybar"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-gold btn-tg-stack btn-magnetic"
+              >
+                <span class="btn-tg-main">Написать в Telegram ↗</span>
+                <span class="btn-tg-sub">@saltybar</span>
+              </a>
+              <button type="button" class="btn btn-outline" data-copy-tg>
+                Скопировать юзернейм
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026 SALTY STUDIO · AI-видеопродакшен · РФ и СНГ</div>
+          <div class="footer-links">
+            <a href="#before-after">До / После</a>
+            <a href="#portfolio">19 кейсов</a>
+            <a href="#pricing">Прайс</a>
+            <a href="https://t.me/saltybar" target="_blank" rel="noopener">Telegram @saltybar</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= FULLSCREEN REELS LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-shell">
+      <div class="lb-video-wrap">
+        <video id="lbVideo" playsinline loop preload="auto"></video>
+        <div class="lb-spinner" id="lbSpinner" aria-hidden="true">
+          <span class="lb-spinner-ring"></span>
+          <span>Загрузка…</span>
+        </div>
+        <div class="lb-controls-overlay">
+          <div class="lb-progress" id="lbProgress"><div class="lb-progress-fill" id="lbProgressFill"></div></div>
+          <div class="lb-ctrl-row">
+            <span id="lbTime">00:00 / 00:00</span>
+            <div class="lb-ctrl-btns">
+              <button type="button" class="lb-icon-btn" id="lbPlayBtn">ПАУЗА</button>
+              <div class="lb-volume-wrap">
+                <button type="button" class="lb-icon-btn lb-mute-icon" id="lbMuteBtn" aria-label="Включить или выключить звук" title="Звук (M)">
+                  <svg class="vol-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <svg class="vol-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <input type="range" class="lb-volume-slider" id="lbVolume" min="0" max="1" step="0.02" value="0.85" aria-label="Громкость" />
+              </div>
+              <button type="button" class="lb-icon-btn lb-fs-btn" id="lbFullscreenBtn" aria-label="Открыть на весь экран" title="На весь экран (F)">
+                <svg class="fs-enter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <svg class="fs-exit" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lb-dossier">
+        <div class="lb-top-nav">
+          <span class="mono" id="lbIndex" style="color: var(--gold);">01 / 19</span>
+          <div class="lb-nav-arrows">
+            <button type="button" class="lb-circle-btn" id="lbPrevBtn" aria-label="Предыдущий">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button type="button" class="lb-circle-btn" id="lbNextBtn" aria-label="Следующий">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button type="button" class="lb-circle-btn" id="lbCloseBtn" aria-label="Закрыть">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="mono" id="lbCategory" style="color: var(--ink-muted); margin-bottom: 10px;"></div>
+          <h3 class="lb-title" id="lbTitle"></h3>
+        </div>
+        <p class="lb-sub" id="lbSub"></p>
+        <div class="lb-specs-row">
+          <div><span class="mono" style="color: var(--ink-muted); font-size: 10px;">Формат</span><strong>9:16 Full HD</strong></div>
+          <div><span class="mono" style="color: var(--ink-muted); font-size: 10px;">Длительность</span><strong id="lbDuration"></strong></div>
+        </div>
+        <div class="lb-detail-block">
+          <div class="lb-detail-label">Задача бизнеса</div>
+          <p class="lb-detail-text" id="lbTask"></p>
+        </div>
+        <div class="lb-detail-block">
+          <div class="lb-detail-label">Решение и эффект</div>
+          <p class="lb-detail-text" id="lbResult"></p>
+        </div>
+        <div style="margin-top: 8px;">
+          <a href="https://t.me/saltybar" target="_blank" rel="noopener" class="btn btn-gold" id="lbTgBtn" style="width: 100%;">
+            Хочу такой же ролик → @saltybar ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hyperliquid-style Vertical Section Rail (Desktop) -->
+  <nav class="section-rail" id="sectionRail" aria-label="Быстрая навигация по секциям">
+    <a href="#top" class="rail-dot active" data-rail-id="top" data-rail-name="Шоурил" aria-label="Шоурил"></a>
+    <a href="#before-after" class="rail-dot" data-rail-id="before-after" data-rail-name="До / После" aria-label="До / После"></a>
+    <a href="#niches" class="rail-dot" data-rail-id="niches" data-rail-name="Ниши" aria-label="Ниши"></a>
+    <a href="#portfolio" class="rail-dot" data-rail-id="portfolio" data-rail-name="19 кейсов" aria-label="19 кейсов"></a>
+    <a href="#comparison" class="rail-dot" data-rail-id="comparison" data-rail-name="Подход" aria-label="Подход"></a>
+    <a href="#process" class="rail-dot" data-rail-id="process" data-rail-name="Процесс" aria-label="Процесс"></a>
+    <a href="#pricing" class="rail-dot" data-rail-id="pricing" data-rail-name="Прайс" aria-label="Прайс"></a>
+    <a href="#faq" class="rail-dot" data-rail-id="faq" data-rail-name="FAQ" aria-label="FAQ"></a>
+  </nav>
+
+  <!-- Hyperliquid-style Floating Telemetry & Scroll-to-Top Capsule -->
+  <div class="hyper-dock" id="hyperDock" aria-label="Навигация по секциям">
+    <span class="hyper-dot" aria-hidden="true"></span>
+    <button type="button" class="hyper-label mono" id="hyperLabel" title="Перейти к следующей секции">00 / 07 · ШОУРИЛ</button>
+    <span class="hyper-pct mono" id="hyperPct">0%</span>
+    <button type="button" class="hyper-top-btn" id="hyperTopBtn" aria-label="Наверх" title="Наверх">
+      <svg class="hyper-ring" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="hyper-ring-bg" cx="16" cy="16" r="13" />
+        <circle class="hyper-ring-fg" id="hyperRingFg" cx="16" cy="16" r="13" />
+      </svg>
+      <svg class="hyper-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    </button>
+  </div>
+
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
