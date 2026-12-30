@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <title>SALTY STUDIO — AI-видеопродакшн уровня кино | Архитектура, интерьеры, мебель</title>
+  <meta name="description" content="Киношные AI-ролики, которые досматривают до конца. Из фото участка, голого бетона или 3D-рендера — за 2–4 дня.">
+  <link rel="canonical" href="https://saltystudio.ru/">
+  <meta name="yandex-verification" content="0b06d3d1c9752ad6">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="SALTY STUDIO">
+  <meta property="og:url" content="https://saltystudio.ru/">
+  <meta property="og:title" content="SALTY STUDIO — AI-видеопродакшн для архитектуры и интерьеров">
+  <meta property="og:description" content="Видео, которое досматривают. Из фото участка, бетона или 3D-рендера — за 2–4 дня от 2 500 ₽.">
+  <meta property="og:image" content="https://saltystudio.ru/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SALTY STUDIO — AI-видеопродакшн для архитектуры и интерьеров">
+  <meta name="twitter:description" content="Видео, которое досматривают. Из фото участка, бетона или 3D-рендера — за 2–4 дня от 2 500 ₽.">
+  <meta name="twitter:image" content="https://saltystudio.ru/assets/og-cover.jpg">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    /* Critical preloader CSS: paints on frame 1 before external CSS/fonts finish */
+    html,body{background:#faf9f6}
+    .intro-shutter{position:fixed;inset:0;z-index:300;pointer-events:none;display:flex;align-items:center;justify-content:center;transition:opacity .28s ease}
+    .intro-shutter.is-fading{opacity:0}
+    .intro-shutter.is-done{display:none}
+    .intro-shutter__pane{position:absolute;left:0;right:0;height:50.5%;background:#faf9f6;will-change:transform}
+    .intro-shutter__pane--top{top:0}
+    .intro-shutter__pane--bottom{bottom:0}
+    .intro-shutter__center{position:relative;z-index:2;width:min(360px,80vw);display:flex;flex-direction:column;align-items:center;gap:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .intro-shutter__brand{font-size:32px;font-weight:800;letter-spacing:-.05em;line-height:1;color:#141416}
+    .intro-shutter__brand .accent{color:#ff4a1f}
+    .intro-shutter__meta{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:#5d5a54;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .intro-shutter__status{display:inline-flex;align-items:center;gap:8px}
+    .intro-shutter__dot{width:6px;height:6px;border-radius:50%;background:#ff4a1f}
+    .intro-shutter__counter{font-size:12px;font-weight:600;color:#141416;font-variant-numeric:tabular-nums}
+    .intro-shutter__track{width:100%;height:4px;background:rgba(20,20,22,.1);overflow:hidden;border-radius:99px}
+    .intro-shutter__track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#ff4a1f 0%,#ff7a4d 100%);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+  </style>
+
+  <link rel="stylesheet" href="./styles.css?v=portal-28">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115082069', 'ym');
+
+    ym(115082069, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115082069" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://saltystudio.ru/#studio",
+      "name": "SALTY STUDIO",
+      "url": "https://saltystudio.ru/",
+      "image": "https://saltystudio.ru/assets/og-cover.jpg",
+      "description": "AI-видеопродакшн уровня кино: оживление 3D-рендеров, видео-облеты домов, таймлапсы строительства и Reels для архитекторов, дизайнеров интерьеров, строительных компаний, бань Кело и мебельных производств.",
+      "priceRange": "2 500 ₽ – 32 000 ₽",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "sameAs": [
+        "https://t.me/saltybar"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Форматы и цены AI-видеопродакшна SALTY STUDIO",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Короткий ролик",
+            "description": "Динамичный ролик для охватов и рекламы: До → После, оживление 3D-макета или быстрая смена стилей.",
+            "price": "2500",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://saltystudio.ru/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "Флагманский ролик",
+            "description": "Один сильный имиджевый или рекламный ролик в закреп профиля, на главный экран сайта или в рекламу.",
+            "price": "4000",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://saltystudio.ru/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "Пакет · 3 ролика",
+            "description": "Пробный пакет для нового клиента: соберу 3 разных формата для теста на вашей аудитории дешевле, чем по отдельности.",
+            "price": "8500",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://saltystudio.ru/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "Поток контента",
+            "description": "Системный выпуск 10 полноценных роликов в месяц для стабильного роста охватов и заявок в вашей нише.",
+            "price": "32000",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://saltystudio.ru/#pricing"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://saltystudio.ru/#faq-schema",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Будет ли ролик точно повторять наш реальный объект, а не случайную генерацию?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Я работаю строго от ваших исходников — фотографий участка, 3D-рендеров, чертежей или каталога. В пайплайне фиксируются пропорции, фактуры, фасады и ракурс камеры."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли готовое ТЗ и сценарий для старта?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Не обязательно. Можно прийти с задачей на уровне «нужно эффектно показать новый проект» — я предложу 2–3 сильные концепции, пропишу раскадровку и соберу ролик под ключ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли увидеть качество на нашем объекте до большого заказа?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Для первого знакомства могу подготовить короткий тестовый фрагмент на материале вашего объекта — напишите в Telegram @saltybar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подходят ли ролики для коммерческой рекламы и экранов в офисе продаж?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Вы получаете чистые мастер-файлы высокого разрешения (включая 60 к/с при необходимости) с полными коммерческими правами для любых площадок."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как проходит оплата и какие гарантии, что результат совпадёт с ожиданиями?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сначала вы утверждаете статичные ключевые кадры с точным светом и геометрией вашего объекта — и только потом я запускаю видео-анимацию. При желании можно начать с короткого тестового фрагмента до 10 секунд."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько правок включено и в каких форматах отдаёте готовый ролик?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Правки на этапе ключевых кадров и финального монтажа входят в стоимость — довожу каждый кадр до чистого коммерческого вида. Отдаю готовые файлы 9:16 и 16:9 в Full HD / 60 к/с без водяных знаков."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://saltystudio.ru/#portfolio-videos",
+      "name": "Избранные работы SALTY STUDIO",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "VideoObject",
+            "name": "Резиденция из сухостоя Кело",
+            "description": "Имиджевый микро-фильм: от величественного фасада до живого огня камина. Передать статус и тактильную глубину премиального дома из сухостоя Кело, чтобы обосновать высокий чек до личного визита клиента. Атмосферный брендовый фильм с проработанным светом, звуком огня и естественной физикой камеры.",
+            "thumbnailUrl": "https://saltystudio.ru/assets/posters/kelo-residence.jpg",
+            "contentUrl": "https://saltystudio.ru/assets/videos/kelo-residence.mp4",
+            "embedUrl": "https://saltystudio.ru/#showcase",
+            "duration": "PT45S",
+            "uploadDate": "2026-03-01"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "VideoObject",
+            "name": "Чёрный мрамор и тёплый минимализм",
+            "description": "Архитектурный обзор резиденции: гостиная, камень и золотая сантехника. Показать цельность дорогого интерьерного проекта с акцентом на контраст тёплого текстиля, чёрного мрамора и латуни. Кинематографичный видео-тур журнального уровня без выездной съёмочной группы.",
+            "thumbnailUrl": "https://saltystudio.ru/assets/posters/marble-minimal.jpg",
+            "contentUrl": "https://saltystudio.ru/assets/videos/marble-minimal.mp4",
+            "embedUrl": "https://saltystudio.ru/#showcase",
+            "duration": "PT28S",
+            "uploadDate": "2026-03-01"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "VideoObject",
+            "name": "Деревянное шале · Тур 60 к/с",
+            "description": "Сверхплавный кино-пролёт по загородной резиденции, террасе и второму свету. Создать ощущение личного присутствия внутри загородного дома с идеальной плавностью движения камеры. Флагманский ролик 60 к/с для сайта, рекламы и презентаций в офисе продаж.",
+            "thumbnailUrl": "https://saltystudio.ru/assets/posters/kres-l75.jpg",
+            "contentUrl": "https://saltystudio.ru/assets/videos/kres-l75.mp4",
+            "embedUrl": "https://saltystudio.ru/#showcase",
+            "duration": "PT20S",
+            "uploadDate": "2026-03-01"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "VideoObject",
+            "name": "Вилла у воды · Утренний тур",
+            "description": "Современный загородный дом: фасад, двухсветная гостиная с камином и бассейн. Показать архитектуру и интерьер виллы через живой утренний сценарий — от чашки кофе до панорамы террасы у воды. Цельный имиджевый мини-фильм с плавными переходами между фасадом, гостиной и бассейном.",
+            "thumbnailUrl": "https://saltystudio.ru/assets/posters/villa-interior.jpg",
+            "contentUrl": "https://saltystudio.ru/assets/videos/villa-interior.mp4",
+            "embedUrl": "https://saltystudio.ru/#showcase",
+            "duration": "PT33S",
+            "uploadDate": "2026-03-01"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "VideoObject",
+            "name": "Из бетона в готовую кухню",
+            "description": "Бесшовная трансформация чернового помещения в законченную кухню-гостиную. Показать клиенту путь от голых стен до идеального пространства за 12 секунд с полной фиксацией ракурса. Сильный визуальный хук для охватов и рекламы мебельного производства.",
+            "thumbnailUrl": "https://saltystudio.ru/assets/posters/telei-build.jpg",
+            "contentUrl": "https://saltystudio.ru/assets/videos/telei-build.mp4",
+            "embedUrl": "https://saltystudio.ru/#showcase",
+            "duration": "PT12S",
+            "uploadDate": "2026-03-01"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "VideoObject",
+            "name": "От 3D-макета к живому свету",
+            "description": "Поэтапная смена освещения, мебели и фактуры натурального дерева в одном ракурсе. Создать сверхкороткий зацикленный 7-секундный формат с досматриваемостью выше 100%. Точный и чистый ролик для органического роста и привлечения заявок на дизайн-проекты.",
+            "thumbnailUrl": "https://saltystudio.ru/assets/posters/shader-toggle.jpg",
+            "contentUrl": "https://saltystudio.ru/assets/videos/shader-toggle.mp4",
+            "embedUrl": "https://saltystudio.ru/#showcase",
+            "duration": "PT7S",
+            "uploadDate": "2026-03-01"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#top" class="skip-link visually-hidden">Перейти к основному содержанию</a>
+
+  <!-- Live Loading Shutter Intro (starts filling at 0ms while scripts/WebGL/fonts load) -->
+  <div class="intro-shutter" id="introShutter" aria-hidden="true">
+    <div class="intro-shutter__pane intro-shutter__pane--top"></div>
+    <div class="intro-shutter__pane intro-shutter__pane--bottom"></div>
+    <div class="intro-shutter__center">
+      <div class="intro-shutter__brand">SALTY<span class="accent">.</span></div>
+      <div class="intro-shutter__meta mono">
+        <span class="intro-shutter__status">
+          <span class="intro-shutter__dot" aria-hidden="true"></span>
+          <span id="introLabel">ЗАГРУЗКА</span>
+        </span>
+        <span class="intro-shutter__counter" id="introCounter">00%</span>
+      </div>
+      <div class="intro-shutter__track"><span id="introBar"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var shutter = document.getElementById('introShutter');
+      var counter = document.getElementById('introCounter');
+      var bar = document.getElementById('introBar');
+      var label = document.getElementById('introLabel');
+      if (!shutter) return;
+      var state = { val: 6, target: 34, handedOff: false, raf: 0 };
+      function paint(v) {
+        var n = Math.max(0, Math.min(100, Math.round(v)));
+        if (counter) counter.textContent = String(n).padStart(2, '0') + '%';
+        if (bar) bar.style.transform = 'scaleX(' + (Math.max(0, Math.min(100, v)) / 100).toFixed(4) + ')';
+      }
+      function tick() {
+        if (state.handedOff) return;
+        // Reflect real network resource progress while approaching 86% cap before app handoff
+        var entries = window.performance && performance.getEntriesByType ? performance.getEntriesByType('resource').length : 0;
+        var netTarget = Math.min(84, 24 + entries * 5);
+        if (document.readyState === 'interactive') netTarget = Math.max(netTarget, 52);
+        if (document.readyState === 'complete') netTarget = Math.max(netTarget, 82);
+        if (netTarget > state.target) state.target = netTarget;
+        // Gentle asymptotic creep so bar never looks frozen on slow mobile networks
+        if (state.target < 86) state.target = Math.min(86, state.target + 0.11);
+        state.val += (state.target - state.val) * 0.085;
+        paint(state.val);
+        if (label && state.val >= 55 && label.textContent === 'ЗАГРУЗКА') {
+          label.textContent = '3D-СЦЕНА';
+        }
+        state.raf = requestAnimationFrame(tick);
+      }
+      paint(state.val);
+      state.raf = requestAnimationFrame(tick);
+      // Hard safety fallback in case external CDN scripts fail to load
+      var safety = setTimeout(function () {
+        if (state.handedOff) return;
+        state.handedOff = true;
+        cancelAnimationFrame(state.raf);
+        if (label) label.textContent = 'ГОТОВО';
+        paint(100);
+        shutter.classList.add('is-fading');
+        setTimeout(function () { shutter.classList.add('is-done'); }, 300);
+      }, 5000);
+      window.__SALTY_LOADER = {
+        getValue: function () { return state.val; },
+        setLabel: function (txt) { if (label) label.textContent = txt; },
+        paint: paint,
+        handoff: function () {
+          state.handedOff = true;
+          cancelAnimationFrame(state.raf);
+          clearTimeout(safety);
+          return state.val;
+        }
+      };
+    })();
+  </script>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Fixed Minimal Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#top" class="brand" aria-label="SALTY STUDIO — на главную">
+        <span class="brand__word">SALTY</span><span class="brand__dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#portal" class="site-nav__link">Шоурил</a>
+        <a href="#showcase" class="site-nav__link">Витрина</a>
+        <a href="#compare" class="site-nav__link">До / После</a>
+        <a href="#process" class="site-nav__link">Процесс</a>
+        <a href="#archive" class="site-nav__link">Примеры работ</a>
+        <a href="#pricing" class="site-nav__link">Цены</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%B8%D0%B4%D0%B5%D1%8F%D0%BC%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B0%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%3F" target="_blank" rel="noopener noreferrer" class="btn btn--white btn--sm magnetic" data-tg-source="header" data-tg-preset="general">
+          Написать в Telegram
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#portal" class="mobile-nav__link">Шоурил</a>
+      <a href="#showcase" class="mobile-nav__link">Витрина</a>
+      <a href="#compare" class="mobile-nav__link">До / После</a>
+      <a href="#process" class="mobile-nav__link">Процесс</a>
+      <a href="#archive" class="mobile-nav__link">Примеры работ</a>
+      <a href="#pricing" class="mobile-nav__link">Цены</a>
+      <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%B8%D0%B4%D0%B5%D1%8F%D0%BC%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B0%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%3F" target="_blank" rel="noopener noreferrer" class="btn btn--hot mobile-nav__cta" data-tg-source="mobile_nav" data-tg-preset="general">
+        Написать @saltybar
+      </a>
+    </div>
+  </header>
+
+  <main id="top" tabindex="-1">
+
+    <!-- ============================================================
+         01. HERO — 3D Architectural Villa (Construct + GLSL Laser Restyle + Bloom)
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero__canvas-wrap" aria-hidden="true">
+        <canvas id="heroCanvas" class="webgl-canvas"></canvas>
+        <div class="hero__vignette"></div>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__top">
+          <h1 class="hero__title">
+            <span class="mask-line"><span class="mask-inner">Видео, которое</span></span>
+            <span class="mask-line"><span class="mask-inner">досматривают<span class="accent">.</span></span></span>
+          </h1>
+
+          <p class="hero__lead reveal-line">
+            Превращаю фото участка, голого бетона или&nbsp;3D-рендеры в&nbsp;киношные ролики
+            для архитектуры, интерьеров и&nbsp;мебели. За&nbsp;2–4&nbsp;дня, без съёмочной группы.
+          </p>
+
+          <ul class="hero__proof reveal-line" aria-label="Ключевые условия">
+            <li>От&nbsp;<strong>2&nbsp;500&nbsp;₽</strong></li>
+            <li>Срок&nbsp;<strong>2–4&nbsp;дня</strong></li>
+            <li><strong>21</strong>&nbsp;готовый кейс</li>
+            <li>Лично, без менеджеров</li>
+          </ul>
+        </div>
+
+        <div class="hero__stage-hud reveal-line">
+          <div class="hero__stage-meta">
+            <span id="heroStyleName">Травертин</span>
+          </div>
+          <div
+            class="hero__stage-toolbar"
+            id="heroStageToolbar"
+            role="toolbar"
+            focusgroup="toolbar wrap"
+            aria-label="Режимы 3D-дома"
+            aria-controls="heroCanvas"
+          >
+            <div class="hero__stage-group" role="group" aria-label="Фазы 3D-визуализации">
+              <button type="button" class="hero__stage-btn" data-hero-mode="blueprint" aria-pressed="false">Каркас</button>
+              <button type="button" class="hero__stage-btn" data-hero-mode="construct" aria-pressed="false">Стройка</button>
+              <button type="button" class="hero__stage-btn" data-hero-mode="restyle" aria-pressed="true">Рестайл</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="hero__cta-row reveal-line">
+            <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%B8%D0%B4%D0%B5%D1%8F%D0%BC%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B0%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%3F" target="_blank" rel="noopener noreferrer" class="btn btn--hot magnetic" data-tg-source="hero" data-tg-preset="general">
+              Обсудить ролик
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn--ghost magnetic" id="heroShowreelBtn">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5V2.5Z"/></svg>
+              Шоурил · 20 сек
+            </button>
+            <a href="#archive" class="btn btn--quiet">
+              Все работы ↓
+            </a>
+          </div>
+
+          <div class="hero__telemetry reveal-line">
+            <div class="hero__stat">
+              <span class="mono">РАБОТ</span>
+              <strong>21</strong>
+            </div>
+            <div class="hero__stat">
+              <span class="mono">СРОК</span>
+              <strong>2–4 дн</strong>
+            </div>
+            <div class="hero__scroll-pill">
+              <span class="mono">ЛИСТАЙ</span>
+              <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02. CINEMA PORTAL EXPANSION — Arch Window → Fullscreen Showreel + Manifesto
+         ============================================================ -->
+    <section class="portal" id="portal">
+      <div class="portal__pin" id="portalPin">
+        <!-- Independent matte: moving opaque edges never clip or scale the decoder surface. -->
+        <div class="portal__matte" aria-hidden="true">
+          <i class="matte-left"></i><i class="matte-right"></i>
+          <i class="matte-top"></i><i class="matte-bottom"></i>
+          <i class="matte-tl"></i><i class="matte-tr"></i>
+          <i class="matte-bl"></i><i class="matte-br"></i>
+        </div>
+        <!-- Split giant words that fly apart as the cinema arch expands -->
+        <div class="portal__split-words" aria-hidden="true">
+          <span class="portal__word portal__word--left" id="portalWordL">ИЗ ФОТО</span>
+          <span class="portal__word portal__word--right" id="portalWordR">В КИНО</span>
+        </div>
+
+        <div class="portal__hint mono" id="portalHint" aria-hidden="true">
+          <span>ЛИСТАЙТЕ ВНИЗ · ОТКРЫТЬ ШОУРИЛ</span>
+          <span class="accent">↓</span>
+        </div>
+
+        <!-- Expanding Architectural Arch Window -->
+        <div class="portal__frame" id="portalFrame">
+          <picture class="portal__still" aria-hidden="true">
+            <source media="(min-width: 821px) and (orientation: landscape)" srcset="./atelier/sardegna.jpg">
+            <img src="./atelier/sardegna-mobile.jpg?v=arch-1" width="720" height="1280" alt="" loading="eager">
+          </picture>
+          <video
+            id="portalVideo"
+            class="portal__video"
+            data-wide="./atelier/sardegna-pingpong.mp4"
+            data-mobile="./atelier/sardegna-mobile-loop.mp4?v=arch-1"
+            width="1920" height="1080" preload="none"
+            muted loop playsinline aria-hidden="true"
+          ></video>
+          <div class="portal__shade" id="portalShade"></div>
+
+          <!-- Manifesto revealed word-by-word once portal opens fullscreen -->
+          <div class="portal__manifesto" id="portalManifesto">
+            <h2 class="portal__text" id="manifestoText">Покажите будущий дом ещё до начала стройки.</h2>
+            <p class="portal__detail">Вы присылаете фото участка или рендер. Я выстраиваю движение камеры, ставлю свет и собираю фильм.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. PINNED 3D CINEMA STAGE — 3D Titanium Phone + GLSL Prism Wipe + Dual-Layer Giant Type
+         ============================================================ -->
+    <section class="showcase" id="showcase">
+      <div class="showcase__pin" id="showcasePin">
+        <!-- Back solid giant typography behind the 3D scene -->
+        <div class="showcase__backdrop showcase__backdrop--back" aria-hidden="true">
+          <canvas class="showcase__giant-canvas" id="showcaseGiantBack"></canvas>
+        </div>
+
+        <!-- 3D WebGL Titanium Phone + Floating Side Cards -->
+        <div class="showcase__stage">
+          <canvas id="showcaseCanvas" class="webgl-canvas"></canvas>
+
+          <button type="button" class="showcase__phone-hit" id="showcasePhoneHit" aria-label="Открыть текущий ролик со звуком">
+            <span class="showcase__phone-badge">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5V2.5Z"/></svg>
+              <span>Смотреть со звуком</span>
+            </span>
+          </button>
+
+          <div class="showcase__fallback" id="showcaseFallback" hidden>
+            <div class="fallback-phone">
+              <video id="showcaseFallbackVideo" width="720" height="1280" muted loop playsinline preload="none"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- Front clean outer-contour giant typography in front of the 3D scene -->
+        <div class="showcase__backdrop showcase__backdrop--front" aria-hidden="true">
+          <canvas class="showcase__giant-canvas" id="showcaseGiantFront"></canvas>
+        </div>
+
+        <!-- Top HUD -->
+        <div class="showcase__top-hud">
+          <span class="showcase__eyebrow">Избранные работы</span>
+          <div class="showcase__pills" id="showcasePills" role="group" aria-label="Выбор флагманского ролика"></div>
+        </div>
+
+        <!-- Bottom HUD -->
+        <div class="showcase__bottom-hud">
+          <div class="showcase__info">
+            <div class="showcase__meta-row">
+              <span class="mono showcase__counter" id="showcaseCounter">01 / 06</span>
+              <span class="showcase__cat" id="showcaseCat">Бани Кело и SPA</span>
+              <span class="mono showcase__dur" id="showcaseDur">00:45 · 9:16</span>
+            </div>
+            <h2 class="showcase__title" id="showcaseTitle">Резиденция из сухостоя Кело</h2>
+            <p class="showcase__desc" id="showcaseDesc">
+              Имиджевый микро-фильм: от величественного фасада до живого огня камина
+            </p>
+            <div class="seg-bar" id="showcaseSegBar" aria-hidden="true"></div>
+          </div>
+
+          <div class="showcase__controls">
+            <div class="showcase__arrows">
+              <button type="button" class="icon-btn magnetic" id="showcasePrev" aria-label="Предыдущий кейс">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn magnetic" id="showcaseNext" aria-label="Следующий кейс">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn btn--white magnetic" id="showcaseOpenBtn">
+              Открыть со звуком
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04. WEBGL GLSL LIQUID LASER SCANNER — Interactive Before / After
+         ============================================================ -->
+    <section class="compare" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Из голых стен — <br>в готовый кадр<span class="accent">.</span></h2>
+          </div>
+          <p class="section-sub">
+            Зажмите и перетащите линию, чтобы сравнить исходный кадр с результатом. На телефоне проведите пальцем.
+          </p>
+        </div>
+
+        <div class="compare__tabs" id="compareTabs" role="tablist" aria-label="Примеры трансформации До и После"></div>
+
+        <div class="compare__grid" id="comparePanel" role="tabpanel" aria-labelledby="compareTab-0">
+          <div class="compare__viewer" id="compareViewer" style="--pos: 52%;">
+            <!-- WebGL GLSL Real-time distortion canvas -->
+            <canvas id="compareCanvas" class="compare__gl-canvas"></canvas>
+
+            <!-- CSS fallback images (hidden automatically when WebGL activates) -->
+            <img class="compare__img compare__img--after" id="compareAfterImg" src="./assets/ba/telei_after.jpg" alt="После — готовый кадр" loading="lazy" decoding="async" draggable="false">
+            <div class="compare__before-clip" id="compareBeforeClip">
+              <img class="compare__img compare__img--before" id="compareBeforeImg" src="./assets/ba/telei_before.jpg" alt="До — исходник объекта" loading="lazy" decoding="async" draggable="false">
+            </div>
+
+            <div class="compare__badges">
+              <span class="compare__badge compare__badge--left" id="compareBeforeLabel">ДО · Черновой бетон</span>
+              <span class="compare__badge compare__badge--right" id="compareAfterLabel">ПОСЛЕ · Готовая кухня</span>
+            </div>
+
+            <div class="compare__divider" aria-hidden="true">
+              <div class="compare__handle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 7L4 12L9 17M15 7L20 12L15 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="52"
+              class="compare__range"
+              id="compareRange"
+              aria-label="Доля исходного кадра до обработки, в процентах"
+            >
+          </div>
+
+          <div class="compare__side spotlight-card">
+            <span class="mono compare__niche" id="compareNiche">Мебель и кухни · Премиум-производство</span>
+            <h3 class="compare__item-title" id="compareTitle">От чернового бетона до готовой дизайнерской кухни в одном ракурсе</h3>
+            <p class="compare__item-desc" id="compareDesc">Точная фиксация камеры и геометрии помещения: клиент видит, как пустые стены превращаются в законченное архитектурное пространство с выверенным светом и фактурой фасадов.</p>
+
+            <dl class="compare__specs" id="compareSpecs"><div class="compare__spec"><dt>Исходник</dt><dd>Фото объекта / эскиз</dd></div><div class="compare__spec"><dt>Точность</dt><dd>100% ракурс</dd></div></dl>
+
+            <div class="compare__side-actions">
+              <button type="button" class="btn btn--hot magnetic" id="compareWatchBtn">
+                Смотреть этот ролик
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5V2.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05. STICKY 3D EXPLODED CINEMA RIG
+         ============================================================ -->
+    <section class="process" id="process">
+      <div class="process__pin" id="processPin">
+        <div class="container process__layout">
+          <div class="process__left">
+            <div class="process__step-meta">
+              <span class="mono process__step-num" id="processNum">01 / 04</span>
+              <span class="process__step-time" id="processTime">День 0</span>
+            </div>
+
+            <h2 class="process__title" id="processTitle">Исходники и замысел</h2>
+            <p class="process__desc" id="processDesc">
+              Скидываете фото объекта, 3D-рендеры или чертежи в Telegram. За 15 минут придумываю визуальный хук, который зацепит с первой секунды.
+            </p>
+
+            <!-- Continuous Live-Fill Segmented Orange Progress Bar -->
+            <div class="seg-bar seg-bar--lg" id="processSegBar" aria-hidden="true">
+              <span class="seg-bar__item"><i class="seg-bar__fill"></i></span>
+              <span class="seg-bar__item"><i class="seg-bar__fill"></i></span>
+              <span class="seg-bar__item"><i class="seg-bar__fill"></i></span>
+              <span class="seg-bar__item"><i class="seg-bar__fill"></i></span>
+            </div>
+
+            <div class="process__step-nav" id="processStepNav" role="group" aria-label="Этапы производства">
+              <button type="button" class="process__pill is-active" data-step="0" aria-pressed="true">01 Исходники</button>
+              <button type="button" class="process__pill" data-step="1" aria-pressed="false">02 Кадры</button>
+              <button type="button" class="process__pill" data-step="2" aria-pressed="false">03 Свет и звук</button>
+              <button type="button" class="process__pill" data-step="3" aria-pressed="false">04 Мастер</button>
+            </div>
+          </div>
+
+          <div class="process__right">
+            <div class="process__canvas-card">
+              <canvas id="processCanvas" class="webgl-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06. FULL ARCHIVE — 14 Works with 3D Card Tilt & Velocity Skew
+         ============================================================ -->
+    <section class="archive" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Примеры работ<span class="accent">.</span></h2>
+          </div>
+          <div class="archive__filters" id="archiveFilters" role="group" aria-label="Фильтр по категориям"></div>
+        </div>
+
+        <div class="archive__grid" id="archiveGrid">
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Резиденция из сухостоя Кело">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/kelo-residence.jpg?v=poster-2" alt="Резиденция из сухостоя Кело — Имиджевый микро-фильм: от величественного фасада до живого огня камина" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:45</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Бани Кело и SPA</span>
+                <span class="work-card__title">Резиденция из сухостоя Кело</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Чёрный мрамор и тёплый минимализм">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/marble-minimal.jpg?v=poster-2" alt="Чёрный мрамор и тёплый минимализм — Архитектурный обзор резиденции: гостиная, камень и золотая сантехника" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:28</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Интерьеры</span>
+                <span class="work-card__title">Чёрный мрамор и тёплый минимализм</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Деревянное шале · Тур 60 к/с">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/kres-l75.jpg?v=poster-2" alt="Деревянное шале · Тур 60 к/с — Сверхплавный кино-пролёт по загородной резиденции, террасе и второму свету" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:20</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">Деревянное шале · Тур 60 к/с</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Вилла у воды · Утренний тур">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/villa-interior.jpg?v=poster-2" alt="Вилла у воды · Утренний тур — Современный загородный дом: фасад, двухсветная гостиная с камином и бассейн" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:33</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">Вилла у воды · Утренний тур</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Из бетона в готовую кухню">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/telei-build.jpg?v=poster-2" alt="Из бетона в готовую кухню — Бесшовная трансформация чернового помещения в законченную кухню-гостиную" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:12</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Мебель и кухни</span>
+                <span class="work-card__title">Из бетона в готовую кухню</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: От 3D-макета к живому свету">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/shader-toggle.jpg?v=poster-2" alt="От 3D-макета к живому свету — Поэтапная смена освещения, мебели и фактуры натурального дерева в одном ракурсе" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:07</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Интерьеры</span>
+                <span class="work-card__title">От 3D-макета к живому свету</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Утро в мастер-спальне">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/case-0728a.jpg?v=poster-2" alt="Утро в мастер-спальне — Приватная спальня, подсвеченная гардеробная и зона отдыха в мягком утреннем свете" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:29</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Интерьеры</span>
+                <span class="work-card__title">Утро в мастер-спальне</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Восемь стилей одной прихожей">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/hallway-styles.jpg?v=poster-2" alt="Восемь стилей одной прихожей — Неподвижная камера и мгновенная смена 8 отделок: от терракоты и дерева до чёрного мрамора" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:10</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Интерьеры</span>
+                <span class="work-card__title">Восемь стилей одной прихожей</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Сборка кухни-гостиной · 60 к/с" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/case-ex1.jpg?v=poster-2" alt="Сборка кухни-гостиной · 60 к/с — Плавный таймлапс превращения пустой комнаты в готовое пространство с кухней и обеденной зоной" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:14</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Мебель и кухни</span>
+                <span class="work-card__title">Сборка кухни-гостиной · 60 к/с</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: От чертежа к пространству" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/product-lamp.jpg?v=poster-2" alt="От чертежа к пространству — 3D-разборка дизайнерского светильника из травертина и стали с переходом в солнечный интерьер" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:55</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Мебель и кухни</span>
+                <span class="work-card__title">От чертежа к пространству</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Девять модульных домов на участке" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/modular-choice.jpg?v=poster-2" alt="Девять модульных домов на участке — Интерактивный формат смены 9 проектов и сезонов на одном участке — от лета до снежной зимы" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:17</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">Девять модульных домов на участке</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Неоклассическая кухня на заказ" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/classic-kitchen.jpg?v=poster-2" alt="Неоклассическая кухня на заказ — Детальный видео-тур по резным фасадам, витражному стеклу, порталу и мраморному полу" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:34</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Мебель и кухни</span>
+                <span class="work-card__title">Неоклассическая кухня на заказ</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Анатомия бревна Кело · 320 лет" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/kelo-craft.jpg?v=poster-2" alt="Анатомия бревна Кело · 320 лет — Экспертный ролик с картой и инфографикой: чем карельский сухостой отличается от обычной сосны" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">01:02</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Бани Кело и SPA</span>
+                <span class="work-card__title">Анатомия бревна Кело · 320 лет</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Интерьер из бревна · Контраст уровня" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/case-0111.jpg?v=poster-2" alt="Интерьер из бревна · Контраст уровня — Сверхплавный обзор живых интерьеров сруба: парная, камин и массивная дубовая столовая" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:09</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Бани Кело и SPA</span>
+                <span class="work-card__title">Интерьер из бревна · Контраст уровня</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Четыре эстетики пространства" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/telei-styles.jpg?v=poster-2" alt="Четыре эстетики пространства — Смена 4 концепций — от тёплого дуба до неоклассики — в единой точке камеры" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:13</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Мебель и кухни</span>
+                <span class="work-card__title">Четыре эстетики пространства</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Свет и материя в интерьере" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/vera-overadesign.jpg?v=poster-2" alt="Свет и материя в интерьере — Оживление 3D-интерьера с послойным включением света, мебели и фактур" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:15</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Интерьеры</span>
+                <span class="work-card__title">Свет и материя в интерьере</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Дыхание сосны Кело" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/case-scenary7.jpg?v=poster-2" alt="Дыхание сосны Кело — Природная фактура сухостойного дерева в смене солнца, дождя и влажности" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:18</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Бани Кело и SPA</span>
+                <span class="work-card__title">Дыхание сосны Кело</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Зимняя сборка загородного дома" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/sokol-winter.jpg?v=poster-2" alt="Зимняя сборка загородного дома — Таймлапс возведения каркасного дома на заснеженном участке" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:11</span>
+                <span class="work-card__badge work-card__badge--new">НОВОЕ</span>
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">Зимняя сборка загородного дома</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Вилла у лесного пруда" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/02-pond-villa.jpg?v=poster-2" alt="Вилла у лесного пруда — Таймлапс строительства от пустого берега до вечернего света на воде" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:39</span>
+                
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">Вилла у лесного пруда</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: Аэро-таймлапс: участок 10 соток" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/01-aerial-plot.jpg?v=poster-2" alt="Аэро-таймлапс: участок 10 соток — Полный цикл стройки дома, бани и ландшафта с высоты птичьего полёта" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:27</span>
+                
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">Аэро-таймлапс: участок 10 соток</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="work-card" aria-label="Смотреть кейс: 3D-разрез и раскрытие планировки" hidden="until-found">
+            <div class="work-card__media">
+              <img class="work-card__poster" src="./assets/posters/04-3d-cutaway.jpg?v=poster-2" alt="3D-разрез и раскрытие планировки — Архитектурный срез дома с мебелью и мягким закатным освещением" loading="lazy" decoding="async" width="720" height="1280">
+              <div class="work-card__scrim"></div>
+              <div class="work-card__top">
+                <span class="work-card__badge">00:47</span>
+                
+              </div>
+              <div class="work-card__body">
+                <span class="work-card__cat">Архитектура и дома</span>
+                <span class="work-card__title">3D-разрез и раскрытие планировки</span>
+              </div>
+            </div>
+          </button>
+        </div>
+        <div class="archive__more-wrap" id="archiveMoreWrap" hidden>
+          <button type="button" class="btn btn--ghost archive__more-btn" id="archiveMoreBtn">
+            Показать ещё
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07. PRICING & FORMATS — Transparent Studio Pricing + Spotlight Border Glow
+         ============================================================ -->
+    <section class="formats" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Понятные цены,<br>сильный кадр<span class="accent">.</span></h2>
+          </div>
+          <p class="section-sub">
+            Можно зайти с одного ролика, взять пакет на тест гипотез или поставить стабильный ежемесячный поток.
+          </p>
+        </div>
+
+        <div class="trust-strip" aria-label="Гарантии работы напрямую">
+          <div class="trust-strip__item">
+            <span class="mono trust-strip__k">01 · НАПРЯМУЮ</span>
+            <p class="trust-strip__v"><strong>Ноль менеджеров</strong> — от идеи до финала общаетесь лично со мной</p>
+          </div>
+          <div class="trust-strip__item">
+            <span class="mono trust-strip__k">02 · БЕЗ СЮРПРИЗОВ</span>
+            <p class="trust-strip__v"><strong>Кадры до анимации</strong> — сначала утверждаете статику, потом запускаю видео</p>
+          </div>
+          <div class="trust-strip__item">
+            <span class="mono trust-strip__k">03 · БЫСТРЫЙ ТЕСТ</span>
+            <p class="trust-strip__v"><strong>Тест 10 сек до оплаты</strong> — проверьте уровень прямо на вашем объекте</p>
+          </div>
+        </div>
+
+        <div class="formats__grid" id="formatsGrid">
+          <article class="format-card spotlight-card ">
+            <div>
+              <div class="format-card__top">
+                <span class="format-card__tag">Быстрый формат</span>
+                <span class="format-card__time">1–2 дня</span>
+              </div>
+              <h3 class="format-card__name">Короткий ролик</h3>
+              <p class="format-card__lead">Динамичный ролик для охватов и рекламы: До → После, оживление 3D-макета или быстрая смена стилей.</p>
+              <div class="format-card__price-row">
+                <div class="format-card__price">2 500 ₽</div>
+                <span class="format-card__price-note">7–15 сек · 9:16 Full HD / цикл</span>
+              </div>
+              <ul class="format-card__list">
+                <li>Формат <strong>До → После</strong>, 3D-шейдер или смена эстетик</li><li>Точная фиксация ракурса, фасада и геометрии</li><li>Согласование ключевых кадров до анимации</li><li>Саунд-дизайн и чистый мастер за 1–2 дня</li>
+              </ul>
+            </div>
+            <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%C2%AB%D0%9A%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%C2%BB%20(7%E2%80%9315%20%D1%81%D0%B5%D0%BA%2C%202%20500%20%E2%82%BD).%20%D0%93%D0%BE%D1%82%D0%BE%D0%B2%20%D1%81%D0%BA%D0%B8%D0%BD%D1%83%D1%82%D1%8C%20%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0." target="_blank" rel="noopener noreferrer" class="btn btn--ghost format-card__cta magnetic" data-tg-source="pricing">
+              Заказать короткий ролик ↗
+            </a>
+          </article>
+          <article class="format-card spotlight-card ">
+            <div>
+              <div class="format-card__top">
+                <span class="format-card__tag">Полноценный</span>
+                <span class="format-card__time">2–4 дня</span>
+              </div>
+              <h3 class="format-card__name">Флагманский ролик</h3>
+              <p class="format-card__lead">Один сильный имиджевый или рекламный ролик в закреп профиля, на главный экран сайта или в рекламу.</p>
+              <div class="format-card__price-row">
+                <div class="format-card__price">от 4 000 ₽</div>
+                <span class="format-card__price-note">25–45 сек · до 90 сек — от 6 000 ₽</span>
+              </div>
+              <ul class="format-card__list">
+                <li>Таймлапс стройки, атмосферный тур или 3D-разрез</li><li>Сюжетный ролик до 60–90 сек (от 6 000 ₽)</li><li>Озвучка, саунд-дизайн и 1 круг правок в рамках ТЗ</li><li>Сдача готового мастера за 2–4 дня</li>
+              </ul>
+            </div>
+            <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%C2%AB%D0%A4%D0%BB%D0%B0%D0%B3%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%C2%BB%20(%D0%BE%D1%82%204%20000%20%E2%82%BD).%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D1%83%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%20%D0%B8%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer" class="btn btn--ghost format-card__cta magnetic" data-tg-source="pricing">
+              Обсудить 1 ролик ↗
+            </a>
+          </article>
+          <article class="format-card spotlight-card format-card--featured">
+            <div>
+              <div class="format-card__top">
+                <span class="format-card__tag">Выгода · Хит</span>
+                <span class="format-card__time">5–7 дней</span>
+              </div>
+              <h3 class="format-card__name">Пакет · 3 ролика</h3>
+              <p class="format-card__lead">Пробный пакет для нового клиента: соберу 3 разных формата для теста на вашей аудитории дешевле, чем по отдельности.</p>
+              <div class="format-card__price-row">
+                <div class="format-card__price">8 500 ₽</div>
+                <span class="format-card__price-note">3 ролика · ≈ 2 830 ₽ за видео</span>
+              </div>
+              <ul class="format-card__list">
+                <li><strong>2 коротких ролика</strong> (7–15 сек: До → После / хуки)</li><li><strong>1 полноценный ролик</strong> (25–40 сек)</li><li>Согласование ключевых кадров до анимации</li><li>Озвучка, саунд-дизайн, титры и 1 круг правок</li>
+              </ul>
+            </div>
+            <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D0%B7%D1%8F%D1%82%D1%8C%20%C2%AB%D0%9F%D0%B0%D0%BA%D0%B5%D1%82%20%C2%B7%203%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%B0%C2%BB%20(8%20500%20%E2%82%BD)%20%D0%BD%D0%B0%20%D1%82%D0%B5%D1%81%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0." target="_blank" rel="noopener noreferrer" class="btn btn--hot format-card__cta magnetic" data-tg-source="pricing">
+              Заказать пакет ↗
+            </a>
+          </article>
+          <article class="format-card spotlight-card ">
+            <div>
+              <div class="format-card__top">
+                <span class="format-card__tag">Бизнесу · −20%</span>
+                <span class="format-card__time">Ежемесячно</span>
+              </div>
+              <h3 class="format-card__name">Поток контента</h3>
+              <p class="format-card__lead">Системный выпуск 10 полноценных роликов в месяц для стабильного роста охватов и заявок в вашей нише.</p>
+              <div class="format-card__price-row">
+                <div class="format-card__price">32 000 ₽</div>
+                <span class="format-card__price-note">10 роликов / мес · 3 200 ₽ за видео</span>
+              </div>
+              <ul class="format-card__list">
+                <li>10 полноценных роликов (таймлапсы, До/После, обзоры)</li><li>Разработка контент-плана и сценариев</li><li>Приоритет в производстве и ритмичная сдача</li><li>Адаптация концовок под ваши акции и кодовые слова</li>
+              </ul>
+            </div>
+            <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%C2%AB%D0%9F%D0%BE%D1%82%D0%BE%D0%BA%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82%D0%B0%C2%BB%20(10%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%2F%D0%BC%D0%B5%D1%81%2C%2032%20000%20%E2%82%BD).%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA." target="_blank" rel="noopener noreferrer" class="btn btn--ghost format-card__cta magnetic" data-tg-source="pricing">
+              Обсудить 10 роликов ↗
+            </a>
+          </article>
+        </div>
+
+        <div class="pilot-bar spotlight-card">
+          <div class="pilot-bar__left">
+            <div>
+              <strong>Хотите увидеть качество именно на вашем объекте до оплаты?</strong>
+              <p>Скиньте фото участка, бетона или 3D-рендер — сделаю короткий тестовый фрагмент до 10 секунд.</p>
+            </div>
+          </div>
+          <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%20%D0%BD%D0%B0%20%D1%81%D0%B2%D0%BE%D1%91%D0%BC%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B5%20%E2%80%94%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%20%D1%81%D0%BA%D0%B8%D0%BD%D1%83%D1%82%D1%8C%20%D1%84%D0%BE%D1%82%D0%BE%2F%D1%80%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%84%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BE%2010%20%D1%81%D0%B5%D0%BA." target="_blank" rel="noopener noreferrer" class="btn btn--white btn--sm magnetic" data-tg-source="pilot" data-tg-preset="pilot">
+            Запросить тестовый фрагмент ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         08. BUSINESS IMPACT — Where Videos Pay Off + Production Pipeline Bar
+         ============================================================ -->
+    <section class="impact" id="impact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Где ролик окупается<br>с&nbsp;первой недели<span class="accent">.</span></h2>
+          </div>
+          <p class="section-sub">
+            Киношный визуал работает не ради «красоты в портфолио», а чтобы поднять чек, доверие и досмотр в рекламе.
+          </p>
+        </div>
+
+        <div class="impact__grid">
+          <article class="impact-card spotlight-card">
+            <h3 class="impact-card__title">Продажи на&nbsp;пустом участке</h3>
+            <p class="impact-card__desc">Показываю готовый дом, свет окон и ландшафт на реальной земле клиента ещё до заливки фундамента.</p>
+            <span class="impact-card__tag">Застройщики и девелопмент</span>
+          </article>
+
+          <article class="impact-card spotlight-card">
+            <h3 class="impact-card__title">Досмотр с&nbsp;первых 2&nbsp;секунд</h3>
+            <p class="impact-card__desc">Живая трансформация До/После и объёмный звук пробивают баннерную слепоту и снижают цену заявки.</p>
+            <span class="impact-card__tag">Реклама и охваты</span>
+          </article>
+
+          <article class="impact-card spotlight-card">
+            <h3 class="impact-card__title">Статус высокого чека</h3>
+            <p class="impact-card__desc">Вместо типовых статичных 3D-рендеров клиент видит уровень архитектурного журнала и перестаёт торговаться.</p>
+            <span class="impact-card__tag">Интерьеры и мебель</span>
+          </article>
+
+          <article class="impact-card spotlight-card">
+            <h3 class="impact-card__title">Чистые мастера 60&nbsp;к/с</h3>
+            <p class="impact-card__desc">Сдаю 9:16 и 16:9 без водяных знаков — сразу на экраны офиса продаж, выставки и презентации инвесторам.</p>
+            <span class="impact-card__tag">Экраны шоурумов и презентации</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         09. FAQ + MINIMAL ITALIAN GALLERY CLOSING CTA
+         ============================================================ -->
+    <section class="faq" id="faq">
+      <div class="container faq__wrap">
+        <div class="faq__left">
+          <h2 class="section-title" id="faqHeading">Коротко<br>по делу<span class="accent">.</span></h2>
+          <p class="faq__note">Утверждаете ключевые кадры до запуска анимации — никаких сюрпризов в финале.</p>
+        </div>
+        <div class="faq__list" id="faqList">
+          <details class="faq-item" open>
+            <summary>
+              <span>Будет ли ролик точно повторять наш реальный объект, а не случайную генерацию?</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">Да. Я работаю строго от ваших исходников — фотографий участка, 3D-рендеров, чертежей или каталога. В пайплайне фиксируются пропорции, фактуры, фасады и ракурс камеры.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Нужно ли готовое ТЗ и сценарий для старта?</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">Не обязательно. Можно прийти с задачей на уровне «нужно эффектно показать новый проект» — я предложу 2–3 сильные концепции, пропишу раскадровку и соберу ролик под ключ.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Можно ли увидеть качество на нашем объекте до большого заказа?</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">Да. Для первого знакомства могу подготовить короткий тестовый фрагмент на материале вашего объекта — напишите в Telegram @saltybar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Подходят ли ролики для коммерческой рекламы и экранов в офисе продаж?</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">Да. Вы получаете чистые мастер-файлы высокого разрешения (включая 60 к/с при необходимости) с полными коммерческими правами для любых площадок.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Как проходит оплата и какие гарантии, что результат совпадёт с ожиданиями?</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">Сначала вы утверждаете статичные ключевые кадры с точным светом и геометрией вашего объекта — и только потом я запускаю видео-анимацию. При желании можно начать с короткого тестового фрагмента до 10 секунд.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Сколько правок включено и в каких форматах отдаёте готовый ролик?</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">Правки на этапе ключевых кадров и финального монтажа входят в стоимость — довожу каждый кадр до чистого коммерческого вида. Отдаю готовые файлы 9:16 и 16:9 в Full HD / 60 к/с без водяных знаков.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final" id="contact">
+      <div class="container">
+        <div class="cta-final__card spotlight-card">
+          <div class="cta-final__glow" aria-hidden="true"></div>
+          <div class="cta-final__center">
+            <h2 class="cta-final__title">
+              Есть объект?<br>
+              Скиньте фото или 3D<span class="accent">.</span>
+            </h2>
+            <p class="cta-final__desc">
+              Отвечу лично в Telegram — без менеджеров и&nbsp;длинных анкет.
+              Назову идею, срок и&nbsp;точную стоимость в&nbsp;тот&nbsp;же день.
+            </p>
+            <div class="cta-final__actions">
+              <a
+                href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%B8%D0%B4%D0%B5%D1%8F%D0%BC%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B0%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--hot btn--lg magnetic"
+                data-tg-source="cta_final"
+                data-tg-preset="general"
+              >
+                Написать в Telegram
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn--ghost btn--lg magnetic" id="copyTgBtn" data-copy="@saltybar">
+                Скопировать @saltybar
+              </button>
+            </div>
+            <p class="cta-final__note mono">Отвечу лично за 15 минут · покажу 2–3 идеи бесплатно</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__left">
+        <span class="brand brand--sm"><span class="brand__word">SALTY</span><span class="brand__dot">.</span></span>
+        <span class="site-footer__copy">© 2026 SALTY STUDIO · AI-видеопродакшн для архитектуры, интерьеров и мебели</span>
+      </div>
+      <div class="site-footer__right">
+        <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%B8%D0%B4%D0%B5%D1%8F%D0%BC%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B0%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%3F" target="_blank" rel="noopener noreferrer" class="site-footer__link" data-tg-source="footer" data-tg-preset="general">Telegram @saltybar</a>
+        <a href="#top" class="site-footer__link">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE LIGHTBOX DIALOG (Modern Web Guidance: closedby="any" + Drag-to-Dismiss) -->
+  <dialog id="videoDialog" class="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox__grab" id="lightboxGrab" aria-hidden="true"><span></span></div>
+    <div class="lightbox__shell">
+      <div class="lightbox__media">
+        <video id="lightboxVideo" width="720" height="1280" playsinline preload="metadata"></video>
+        <div class="video-loader lightbox__loader" id="lightboxLoader" role="status" aria-live="polite" hidden>
+          <progress class="loading-spinner" aria-label="Загрузка видео"></progress>
+          <span>Загрузка видео…</span>
+        </div>
+        <div class="lightbox__error" id="lightboxError" role="alert" hidden>
+          <p>Не удалось загрузить видео.</p>
+          <button type="button" class="btn btn--hot btn--sm" id="lightboxRetry">Повторить</button>
+        </div>
+      </div>
+      <div class="lightbox__info">
+        <div class="lightbox__top-bar">
+          <span class="mono lightbox__meta" id="lightboxMeta">01 · 00:45 · 9:16</span>
+          <form method="dialog">
+            <button type="submit" class="lightbox__close" aria-label="Закрыть просмотр" autofocus>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="lightbox__body">
+          <span class="lightbox__cat" id="lightboxCat">Бани Кело и SPA</span>
+          <h2 class="lightbox__title" id="lightboxTitle">Резиденция из сухостоя Кело</h2>
+          <p class="lightbox__sub" id="lightboxSub"></p>
+          <div class="lightbox__notes">
+            <div class="lightbox__note">
+              <span class="mono">ЗАДАЧА</span>
+              <p id="lightboxTask"></p>
+            </div>
+            <div class="lightbox__note">
+              <span class="mono">РЕЗУЛЬТАТ</span>
+              <p id="lightboxResult"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lightbox__footer">
+          <a id="lightboxTgLink" href="https://t.me/saltybar" target="_blank" rel="noopener noreferrer" class="btn btn--hot lightbox__cta">
+            Хочу ролик такого уровня
+          </a>
+          <div class="lightbox__nav">
+            <button type="button" class="btn btn--ghost btn--sm" id="lightboxPrev">← Пред.</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="lightboxNext">След. →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Sticky Mobile Bottom CTA Pill (appears after scrolling past Hero) -->
+  <div class="mobile-cta-bar" id="mobileCtaBar" aria-hidden="true">
+    <div class="mobile-cta-bar__meta">
+      <span class="mobile-cta-bar__dot" aria-hidden="true"></span>
+      <div>
+        <strong>От 2 500 ₽ · 2–4 дня</strong>
+        <span>Отвечу лично за 15 мин</span>
+      </div>
+    </div>
+    <a href="https://t.me/saltybar?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%B8%D0%B4%D0%B5%D1%8F%D0%BC%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B0%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%3F" target="_blank" rel="noopener noreferrer" class="btn btn--hot btn--sm mobile-cta-bar__btn" data-tg-source="mobile_bar" data-tg-preset="general">
+      В Telegram ↗
+    </a>
+  </div>
+
+  <!-- Data + Lenis Smooth Scroll + GSAP + Modules -->
+  <script defer src="./data.js?v=portal-25"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./app.js?v=portal-32"></script>
+</body>
+</html>
