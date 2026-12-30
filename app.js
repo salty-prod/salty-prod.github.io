@@ -432,16 +432,22 @@ function initChromeAndInteractions() {
     trackGoal('tg_click', { source });
   });
 
-  // Sticky Mobile Bottom CTA Bar (appears after Hero, hides at final CTA or when lightbox is open)
+  // Sticky Mobile Bottom CTA Bar (appears after Hero, hides at final CTA or when lightbox is open; swipe down/sideways to dismiss)
   const mobileBar = document.getElementById('mobileCtaBar');
   const heroSec = document.getElementById('hero');
   const contactSec = document.getElementById('contact');
   if (mobileBar && heroSec && 'IntersectionObserver' in window) {
     let heroVisible = true;
     let contactVisible = false;
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem('salty_mobile_cta_dismissed') === '1';
+    } catch (_) {}
+    if (dismissed) mobileBar.classList.add('is-dismissed');
+
     const syncBar = () => {
       const dialogOpen = Boolean(document.querySelector('dialog[open]'));
-      const show = !heroVisible && !contactVisible && !dialogOpen;
+      const show = !dismissed && !heroVisible && !contactVisible && !dialogOpen;
       mobileBar.classList.toggle('is-visible', show);
       mobileBar.setAttribute('aria-hidden', String(!show));
       if (!show && mobileBar.contains(document.activeElement)) {
@@ -459,6 +465,117 @@ function initChromeAndInteractions() {
       }, { threshold: 0.15 }).observe(contactSec);
     }
     window.addEventListener('salty:dialog', syncBar);
+
+    // Swipe-to-dismiss (down or sideways) with spring snap-back
+    let dragActive = false;
+    let swipeLocked = false;
+    let suppressClick = false;
+    let startX = 0;
+    let startY = 0;
+    let startT = 0;
+    let curX = 0;
+    let curY = 0;
+    let axis = null; // 'x' | 'y'
+
+    const finishDismiss = (dirX, dirY) => {
+      dismissed = true;
+      try { sessionStorage.setItem('salty_mobile_cta_dismissed', '1'); } catch (_) {}
+      mobileBar.classList.remove('is-dragging');
+      mobileBar.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out';
+      mobileBar.style.transform = dirX !== 0
+        ? `translate3d(${dirX > 0 ? '115%' : '-115%'}, 0, 0)`
+        : 'translate3d(0, 120px, 0)';
+      mobileBar.style.opacity = '0';
+      mobileBar.setAttribute('aria-hidden', 'true');
+      if (mobileBar.contains(document.activeElement)) document.activeElement.blur();
+      window.setTimeout(() => {
+        mobileBar.classList.remove('is-visible');
+        mobileBar.classList.add('is-dismissed');
+        mobileBar.style.transform = '';
+        mobileBar.style.opacity = '';
+        mobileBar.style.transition = '';
+      }, 250);
+    };
+
+    const snapBack = () => {
+      mobileBar.classList.remove('is-dragging');
+      mobileBar.style.transform = '';
+      mobileBar.style.opacity = '';
+    };
+
+    mobileBar.addEventListener('pointerdown', (e) => {
+      if (dismissed || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      dragActive = true;
+      swipeLocked = false;
+      axis = null;
+      startX = e.clientX;
+      startY = e.clientY;
+      startT = performance.now();
+      curX = 0;
+      curY = 0;
+    });
+
+    mobileBar.addEventListener('pointermove', (e) => {
+      if (!dragActive || dismissed) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!swipeLocked) {
+        if (Math.hypot(dx, dy) < 8) return;
+        swipeLocked = true;
+        suppressClick = true;
+        axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+        mobileBar.classList.add('is-dragging');
+        try { mobileBar.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (axis === 'x') {
+        curX = dx;
+        curY = 0;
+        const fade = Math.max(0.2, 1 - Math.abs(dx) / 220);
+        mobileBar.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
+        mobileBar.style.opacity = fade.toFixed(2);
+      } else {
+        // Gentle rubber resistance upward, free travel downward
+        curX = 0;
+        curY = dy < 0 ? dy * 0.22 : dy;
+        const fade = dy > 0 ? Math.max(0.2, 1 - dy / 140) : 1;
+        mobileBar.style.transform = `translate3d(0, ${curY.toFixed(1)}px, 0)`;
+        mobileBar.style.opacity = fade.toFixed(2);
+      }
+    });
+
+    const onPointerEnd = (e) => {
+      if (!dragActive) return;
+      dragActive = false;
+      if (mobileBar.hasPointerCapture?.(e.pointerId)) {
+        try { mobileBar.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (!swipeLocked) return;
+      const dt = Math.max(16, performance.now() - startT);
+      if (axis === 'x') {
+        const vx = Math.abs(curX) / dt;
+        if (Math.abs(curX) > 68 || vx > 0.45) finishDismiss(curX > 0 ? 1 : -1, 0);
+        else snapBack();
+      } else {
+        const vy = curY / dt;
+        if (curY > 38 || vy > 0.35) finishDismiss(0, 1);
+        else snapBack();
+      }
+      window.setTimeout(() => { suppressClick = false; }, 120);
+    };
+
+    mobileBar.addEventListener('pointerup', onPointerEnd);
+    mobileBar.addEventListener('pointercancel', () => {
+      if (!dragActive) return;
+      dragActive = false;
+      snapBack();
+      suppressClick = false;
+    });
+    mobileBar.addEventListener('click', (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   }
 
   if (REDUCED_MOTION || !window.matchMedia('(hover: hover)').matches) return;
