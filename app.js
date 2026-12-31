@@ -7,7 +7,7 @@ import {
   initShowcaseCinema,
   initCompareGLSL,
   initProcessExplodedRig
-} from './webgl-engine.js?v=portal-17';
+} from './webgl-engine.js?v=portal-18';
 
 const DATA = window.SALTY_DATA;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

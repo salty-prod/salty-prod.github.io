@@ -9,6 +9,21 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function dampAlpha(factor60, dt) {
+  if (REDUCED_MOTION) return 1;
+  return 1 - Math.pow(1 - factor60, Math.min(Math.max(dt, 0.001), 0.05) * 60);
+}
+
+function bindContextLoss(canvas, onLost, onRestored) {
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    onLost?.();
+  }, false);
+  canvas.addEventListener('webglcontextrestored', () => {
+    onRestored?.();
+  }, false);
+}
+
 export function hasWebGL() {
   try {
     const c = document.createElement('canvas');
@@ -2832,11 +2847,13 @@ export function initHeroCinema(canvas, options = {}) {
 
   const renderFrame = () => {
     const dt = Math.min(clock.getDelta(), 0.05);
+    const dtScale = dt * 60;
     const m = REDUCED_MOTION ? 0 : 1;
     elapsedTotal += dt * m;
 
-    pointer.x += (pointer.tx - pointer.x) * 0.055;
-    pointer.y += (pointer.ty - pointer.y) * 0.055;
+    const ptrAlpha = dampAlpha(0.055, dt);
+    pointer.x += (pointer.tx - pointer.x) * ptrAlpha;
+    pointer.y += (pointer.ty - pointer.y) * ptrAlpha;
 
     if (!REDUCED_MOTION) {
       if (buildRunning) {
@@ -2895,7 +2912,7 @@ export function initHeroCinema(canvas, options = {}) {
     const constructBoost = buildRunning ? 0.62 * (1.0 - buildProgress * 0.6) : 0.0;
     const scanBoost = restyleUniforms.uScanGlow.value * 0.28;
     const targetWireOp = Math.min(0.85, wireCurrent * 0.72 + constructBoost + scanBoost);
-    wireEdgeMat.opacity += (targetWireOp - wireEdgeMat.opacity) * 0.16;
+    wireEdgeMat.opacity += (targetWireOp - wireEdgeMat.opacity) * dampAlpha(0.16, dt);
     wireEdgeMat.visible = wireEdgeMat.opacity > 0.008;
     cadGridMat.opacity = 0.055 + wireCurrent * 0.28 + scanBoost * 0.16;
 
@@ -2952,12 +2969,12 @@ export function initHeroCinema(canvas, options = {}) {
       em.mat.opacity = Math.sin(life * Math.PI) * 0.88 * atmoVis;
     }
 
-    // Apply 360-degree drag-to-orbit inertia when released
+    // Apply 360-degree drag-to-orbit inertia when released (frame-rate independent 60/120/144Hz)
     if (!dragActive) {
-      orbitY += orbitVelY;
-      orbitX = Math.max(-0.22, Math.min(0.32, orbitX + orbitVelX));
-      orbitVelY *= 0.935;
-      orbitVelX *= 0.88;
+      orbitY += orbitVelY * dtScale;
+      orbitX = Math.max(-0.22, Math.min(0.32, orbitX + orbitVelX * dtScale));
+      orbitVelY *= Math.pow(0.935, dtScale);
+      orbitVelX *= Math.pow(0.88, dtScale);
       if (Math.abs(orbitVelY) < 0.0001) orbitVelY = 0;
       if (Math.abs(orbitVelX) < 0.0001) orbitVelX = 0;
     }
@@ -2966,13 +2983,13 @@ export function initHeroCinema(canvas, options = {}) {
     housePivot.position.y = Math.sin(elapsedTotal * 0.85) * 0.055 * m;
     const targetRotY = -0.56 + orbitY + Math.sin(elapsedTotal * 0.24) * 0.13 * m + pointer.x * 0.28 + scrollP * 0.55;
     const targetRotX = 0.23 + orbitX + pointer.y * 0.10 - scrollP * 0.08;
-    const rotFollow = dragActive ? 0.28 : 0.075;
+    const rotFollow = dampAlpha(dragActive ? 0.28 : 0.075, dt);
     housePivot.rotation.y += (targetRotY - housePivot.rotation.y) * rotFollow;
     housePivot.rotation.x += (targetRotX - housePivot.rotation.x) * rotFollow;
 
     // Camera smooth dolly-in on load + architectural push-in on scroll
     const targetZ = 11.05 - scrollP * 2.5;
-    introZ += (targetZ - introZ) * 0.075;
+    introZ += (targetZ - introZ) * dampAlpha(0.075, dt);
     camera.position.z = REDUCED_MOTION ? targetZ : introZ;
     camera.position.x = pointer.x * 0.36;
     camera.position.y = 2.30 - pointer.y * 0.24 - scrollP * 0.32;
@@ -2994,9 +3011,22 @@ export function initHeroCinema(canvas, options = {}) {
     }
   };
 
+  let contextLost = false;
+  bindContextLoss(
+    canvas,
+    () => {
+      contextLost = true;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    },
+    () => {
+      contextLost = false;
+      if (isVisible && !rafId) { clock.getDelta(); renderFrame(); }
+    }
+  );
+
   watchVis(canvas, (vis) => {
     isVisible = vis;
-    if (vis && !rafId) {
+    if (vis && !rafId && !contextLost) {
       clock.getDelta();
       renderFrame();
     }
@@ -3604,8 +3634,8 @@ export function initShowcaseCinema(canvas, items, options = {}) {
       screenUniforms.uMix.value = eased;
     }
 
-    // Smooth dynamic accent lighting transition
-    curAccent.lerp(tgtAccent, 0.06);
+    // Smooth dynamic accent lighting transition (frame-rate independent)
+    curAccent.lerp(tgtAccent, dampAlpha(0.06, dt));
     accentLight.color.copy(curAccent);
     sideRimLight.color.copy(curAccent);
     floorGlowMat.color.copy(curAccent);
@@ -3614,9 +3644,10 @@ export function initShowcaseCinema(canvas, items, options = {}) {
     const desX = tgtRot.x + pointer.y * 0.12;
     const desZ = tgtRot.z + Math.sin(t * 0.85) * 0.015 * m;
 
-    curRot.x += (desX - curRot.x) * 0.085;
-    curRot.y += (desY - curRot.y) * 0.085;
-    curRot.z += (desZ - curRot.z) * 0.085;
+    const rotA = dampAlpha(0.085, dt);
+    curRot.x += (desX - curRot.x) * rotA;
+    curRot.y += (desY - curRot.y) * rotA;
+    curRot.z += (desZ - curRot.z) * rotA;
 
     phoneRig.rotation.set(curRot.x, curRot.y, curRot.z);
     phoneRig.position.x = pointer.x * 0.09;
@@ -3649,10 +3680,23 @@ export function initShowcaseCinema(canvas, items, options = {}) {
     }
   };
 
+  let contextLost = false;
+  bindContextLoss(
+    canvas,
+    () => {
+      contextLost = true;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    },
+    () => {
+      contextLost = false;
+      if (isVisible && !rafId) { clock.getDelta(); renderFrame(); }
+    }
+  );
+
   watchVis(canvas, (vis) => {
     isVisible = vis;
     syncCaseVideo();
-    if (vis) {
+    if (vis && !contextLost) {
       if (!rafId) {
         clock.getDelta();
         renderFrame();
@@ -3841,6 +3885,19 @@ export function initCompareGLSL(canvas, initialBefore, initialAfter, onPosUpdate
     if (pairReady) renderer.render(scene, camera);
     requestDraw();
   }).observe(canvas);
+  bindContextLoss(
+    canvas,
+    () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      onReadyChange?.(false);
+    },
+    () => {
+      if (pairReady) {
+        onReadyChange?.(true);
+        requestDraw();
+      }
+    }
+  );
   watchVis(canvas, (vis) => {
     isVisible = vis;
     if (vis) requestDraw();
@@ -4052,10 +4109,12 @@ export function initProcessExplodedRig(canvas, posters, options = {}) {
   };
 
 
-  const lerp = (a, b, f) => REDUCED_MOTION ? b : a + (b - a) * f;
+  let frameDt = 1 / 60;
+  const lerp = (a, b, f) => REDUCED_MOTION ? b : a + (b - a) * dampAlpha(f, frameDt);
 
   const renderFrame = () => {
-    const t = REDUCED_MOTION ? 0 : clock.getElapsedTime();
+    frameDt = Math.min(clock.getDelta(), 0.05);
+    const t = REDUCED_MOTION ? 0 : clock.elapsedTime;
     const m = REDUCED_MOTION ? 0 : 1;
 
     tiltCur.x = lerp(tiltCur.x, tiltTarget.x, 0.08);
@@ -4136,15 +4195,24 @@ export function initProcessExplodedRig(canvas, posters, options = {}) {
     }
   };
 
+  let contextLost = false;
   onResize();
   new ResizeObserver(onResize).observe(canvas);
   const sync = () => {
     syncCenterVideo();
-    if (!isVisible || document.hidden) {
+    if (!isVisible || document.hidden || contextLost) {
       cancelAnimationFrame(rafId);
       rafId = 0;
-    } else if (!rafId) renderFrame();
+    } else if (!rafId) {
+      clock.getDelta();
+      renderFrame();
+    }
   };
+  bindContextLoss(
+    canvas,
+    () => { contextLost = true; sync(); },
+    () => { contextLost = false; sync(); }
+  );
   watchVis(canvas, (vis) => { isVisible = vis; sync(); });
   document.addEventListener('visibilitychange', sync);
 
