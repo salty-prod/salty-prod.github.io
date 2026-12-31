@@ -261,28 +261,7 @@ main[tabindex="-1"]:focus { outline: none; }
   transform: scaleX(0);
 }
 
-.spotlight-card {
-  position: relative;
-  --mx: 50%;
-  --my: 50%;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 74, 31, 0.08), transparent 62%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
+/* Spotlight glow removed for cleaner gallery surfaces */
 
 /* ==========================================================================
    Buttons (Crisp Italian Editorial Contrast + Emil Kowalski Tactile Press)
@@ -400,7 +379,7 @@ main[tabindex="-1"]:focus { outline: none; }
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 18px var(--gutter);
+  padding: 18px 0;
   border-bottom: 1px solid transparent;
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), padding 0.3s var(--ease);
 }
@@ -413,8 +392,10 @@ main[tabindex="-1"]:focus { outline: none; }
 }
 
 .site-header__inner {
+  width: 100%;
   max-width: var(--container);
   margin-inline: auto;
+  padding-inline: var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1074,7 +1055,6 @@ main[tabindex="-1"]:focus { outline: none; }
 }
 
 .showcase__backdrop--back { z-index: 1; }
-.showcase__backdrop--front { z-index: 3; }
 
 .showcase__giant-canvas {
   display: block;
@@ -1518,7 +1498,7 @@ progress.loading-spinner:indeterminate {
   padding-block: clamp(88px, 12vh, 148px);
   border-top: 1px solid var(--line);
   background: var(--bg);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .compare__tabs {
@@ -1844,7 +1824,7 @@ progress.loading-spinner:indeterminate {
   padding-block: clamp(88px, 12vh, 148px);
   border-top: 1px solid var(--line);
   background: var(--bg);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .archive__filters {
@@ -2046,7 +2026,7 @@ progress.loading-spinner:indeterminate {
   padding-block: clamp(88px, 12vh, 148px);
   border-top: 1px solid var(--line);
   background: var(--bg-2);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .trust-strip {
@@ -2280,7 +2260,7 @@ progress.loading-spinner:indeterminate {
   padding-block: clamp(80px, 11vh, 136px);
   border-top: 1px solid var(--line);
   background: var(--bg);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .impact__grid {
@@ -2342,7 +2322,7 @@ progress.loading-spinner:indeterminate {
   padding-block: clamp(80px, 11vh, 136px);
   border-top: 1px solid var(--line);
   background: var(--bg-2);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .faq__wrap {
@@ -2432,7 +2412,7 @@ progress.loading-spinner:indeterminate {
 .cta-final {
   padding-block: clamp(56px, 8vh, 96px) clamp(80px, 10vh, 120px);
   background: var(--bg);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .cta-final__card {
@@ -2813,23 +2793,32 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
   .hero__proof {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    font-size: 11.5px;
-    border-top: 0;
-    padding-top: 0;
+    gap: 6px 12px;
+    font-size: 12px;
+    border-top: 1px solid rgba(20, 20, 22, 0.1);
+    padding-top: 10px;
     margin-top: 12px;
   }
   .hero__proof li {
-    justify-content: center;
-    text-align: center;
-    padding: 6px 8px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid var(--line);
+    justify-content: flex-start;
+    text-align: left;
+    padding: 2px 0;
+    background: none;
+    border: 0;
     white-space: nowrap;
   }
   .hero__proof li + li::before {
     display: none;
+  }
+
+  .compare,
+  .process,
+  .archive,
+  .formats,
+  .impact,
+  .faq,
+  .cta-final {
+    scroll-margin-top: 76px;
   }
 
   .lightbox__grab {
@@ -3043,10 +3032,10 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
   }
   .seg-bar { margin-top: 12px; }
   .work-card__top { top: 8px; left: 8px; right: 8px; gap: 4px; }
-  .work-card__badge { padding: 3px 6px; font-size: 9px; }
+  .work-card__badge { padding: 3px 7px; font-size: 11px; }
   .work-card__play { width: 42px; height: 42px; border-radius: 12px; }
   .work-card__body { padding: 10px 11px 12px; }
-  .work-card__cat { font-size: 9px; margin-bottom: 4px; }
+  .work-card__cat { font-size: 11px; margin-bottom: 4px; }
   .work-card__title { font-size: 13.5px; line-height: 1.18; }
 }
 

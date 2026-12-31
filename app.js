@@ -87,7 +87,7 @@ const SHOWCASE_CONFIG = [
   { id: 'kres-l75', giant: 'ШАЛЕ' },
   { id: 'telei-build', giant: 'КУХНЯ' },
   { id: 'villa-interior', giant: 'ВИЛЛА' },
-  { id: 'shader-toggle', giant: 'ШЕЙДЕР' }
+  { id: 'shader-toggle', giant: 'СВЕТ' }
 ];
 
 const SHOWCASE_ITEMS = SHOWCASE_CONFIG.map((cfg) => {
@@ -96,7 +96,7 @@ const SHOWCASE_ITEMS = SHOWCASE_CONFIG.map((cfg) => {
     ? {
         ...found,
         giant: cfg.giant,
-        phonePoster: `./assets/posters/phone/${cfg.id}.jpg?v=phone-1`,
+        phonePoster: `./assets/posters/phone/${cfg.id}.jpg?v=phone-2`,
         phoneVideo: `./assets/videos/preview/${cfg.id}.mp4?v=phone-1`
       }
     : null;
@@ -128,7 +128,7 @@ const PROCESS_STEPS = [
     num: '04 / 04',
     time: 'Финал',
     title: 'Чистый мастер',
-    desc: 'Сдаю готовые файлы 9:16 и 16:9 (включая 60 к/с) без водяных знаков — сразу готовые под сайт, Reels, рекламу и экраны в офисе продаж.',
+    desc: 'Сдаю готовые файлы 9:16 и 16:9 в Full HD / 4K (включая 60 к/с) без водяных знаков — сразу готовые под сайт, Reels, рекламу и экраны в офисе продаж.',
     hud: 'ЭТАП 04 · ГОТОВЫЙ МАСТЕР'
   }
 ];
@@ -141,11 +141,11 @@ const PRICING_TIERS = [
     name: 'Короткий ролик',
     lead: 'Динамичный ролик для охватов и рекламы: До\u00A0→\u00A0После, оживление 3D-макета или быстрая смена стилей.',
     price: '2\u00A0500\u00A0₽',
-    priceNote: '7–15\u00A0сек · 9:16 Full HD / цикл',
+    priceNote: '7–15\u00A0сек · 9:16 Full HD / 4K',
     items: [
-      'Формат <strong>До\u00A0→\u00A0После</strong>, 3D-шейдер или смена эстетик',
+      'Формат <strong>До\u00A0→\u00A0После</strong>, оживление 3D-рендера или смена стилей',
       'Точная фиксация ракурса, фасада и геометрии',
-      'Согласование ключевых кадров до анимации',
+      'Утверждение ключевых кадров + 1 круг правок по монтажу',
       'Саунд-дизайн и чистый мастер за 1–2\u00A0дня'
     ],
     cta: 'Заказать короткий ролик ↗',
@@ -209,7 +209,7 @@ const EXTRA_FAQ = [
   },
   {
     q: 'Сколько правок включено и в каких форматах отдаёте готовый ролик?',
-    a: 'Правки на этапе ключевых кадров и финального монтажа входят в стоимость — довожу каждый кадр до чистого коммерческого вида. Отдаю готовые файлы 9:16 и 16:9 в Full HD / 60 к/с без водяных знаков.'
+    a: 'Утверждение ключевых кадров до анимации и 1 круг правок по финальному монтажу в рамках ТЗ входят в стоимость. Отдаю готовые файлы 9:16 и 16:9 в Full HD / 4K (включая 60 к/с) без водяных знаков.'
   }
 ];
 
@@ -349,7 +349,8 @@ function initChromeAndInteractions() {
       if (!target) return;
       e.preventDefault();
       if (lenis) {
-        lenis.scrollTo(target, { duration: 1.15 });
+        const headerOffset = window.innerWidth <= 820 ? -74 : -92;
+        lenis.scrollTo(target, { duration: 1.15, offset: headerOffset });
       } else {
         target.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
       }
@@ -407,15 +408,6 @@ function initChromeAndInteractions() {
     );
     navTargets.forEach((t) => spy.observe(t.el));
   }
-
-  // Spotlight radial glow tracking on cards
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest?.('.spotlight-card');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }, { passive: true });
 
   // Hydrate preset Telegram deep-links across static buttons
   document.querySelectorAll('a[data-tg-preset]').forEach((a) => {
@@ -829,10 +821,10 @@ function initPortal() {
 // 5. PINNED 3D CINEMA STAGE (Dual-Layer Giant Type + GLSL Prism Phone)
 // ==========================================================================
 function createGiantTypeLayers(backCanvas, frontCanvas) {
-  if (!backCanvas || !frontCanvas) return { setWord() {}, setShift() {} };
+  if (!backCanvas) return { setWord() {}, setShift() {} };
   const backCtx = backCanvas.getContext('2d');
-  const frontCtx = frontCanvas.getContext('2d');
-  if (!backCtx || !frontCtx) return { setWord() {}, setShift() {} };
+  const frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
+  if (!backCtx) return { setWord() {}, setShift() {} };
 
   let currentWord = '';
   let lastWidth = 0;
@@ -861,7 +853,7 @@ function createGiantTypeLayers(backCanvas, frontCanvas) {
     const bufW = Math.ceil(cssW * dpr);
     const bufH = Math.ceil(cssH * dpr);
 
-    [backCanvas, frontCanvas].forEach((c) => {
+    [backCanvas, frontCanvas].filter(Boolean).forEach((c) => {
       if (c.width !== bufW || c.height !== bufH) {
         c.width = bufW;
         c.height = bufH;
@@ -883,23 +875,10 @@ function createGiantTypeLayers(backCanvas, frontCanvas) {
     backCtx.fillStyle = 'rgba(20, 20, 22, 0.068)';
     backCtx.fillText(text, cx, cy);
 
-    // Front hollow contour in front of 3D phone (destination-out eliminates variable-font inner intersections)
-    frontCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    frontCtx.clearRect(0, 0, cssW, cssH);
-    frontCtx.font = font;
-    if ('letterSpacing' in frontCtx) frontCtx.letterSpacing = tracking;
-    frontCtx.textAlign = 'center';
-    frontCtx.textBaseline = 'middle';
-    frontCtx.lineJoin = 'round';
-    frontCtx.lineCap = 'round';
-    frontCtx.lineWidth = Math.max(2.2, Math.min(3.2, fontSize * 0.01));
-    frontCtx.strokeStyle = 'rgba(20, 20, 22, 0.16)';
-    frontCtx.strokeText(text, cx, cy);
-
-    frontCtx.globalCompositeOperation = 'destination-out';
-    frontCtx.fillStyle = '#000';
-    frontCtx.fillText(text, cx, cy);
-    frontCtx.globalCompositeOperation = 'source-over';
+    if (frontCtx) {
+      frontCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      frontCtx.clearRect(0, 0, cssW, cssH);
+    }
   };
 
   const redraw = () => {
@@ -917,13 +896,14 @@ function createGiantTypeLayers(backCanvas, frontCanvas) {
     resizeTimer = window.setTimeout(redraw, 140);
   }, { passive: true });
 
+  const targets = [backCanvas, frontCanvas].filter(Boolean);
   return {
     setWord(word, animate = true) {
       if (!word || word === currentWord) return;
       draw(word);
       if (animate && hasGSAP && !REDUCED_MOTION) {
         window.gsap.fromTo(
-          [backCanvas, frontCanvas],
+          targets,
           { opacity: 0.18 },
           { opacity: 1, duration: 0.34, ease: 'power2.out', overwrite: 'auto' }
         );
@@ -931,8 +911,7 @@ function createGiantTypeLayers(backCanvas, frontCanvas) {
     },
     setShift(px) {
       const t = `translate3d(${px.toFixed(2)}px, 0, 0)`;
-      backCanvas.style.transform = t;
-      frontCanvas.style.transform = t;
+      targets.forEach((c) => { c.style.transform = t; });
     }
   };
 }
@@ -944,7 +923,7 @@ function initShowcase(openLightboxById) {
 
   const giantType = createGiantTypeLayers(
     document.getElementById('showcaseGiantBack'),
-    document.getElementById('showcaseGiantFront')
+    null
   );
   const counterEl = document.getElementById('showcaseCounter');
   const catEl = document.getElementById('showcaseCat');
@@ -1640,7 +1619,7 @@ function initPricingAndFaq() {
   if (grid) {
     grid.innerHTML = PRICING_TIERS.map((t) => {
       return `
-        <article class="format-card spotlight-card ${t.featured ? 'format-card--featured' : ''}">
+        <article class="format-card ${t.featured ? 'format-card--featured' : ''}">
           <div>
             <div class="format-card__top">
               <span class="format-card__tag">${t.tag}</span>

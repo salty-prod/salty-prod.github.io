@@ -26,8 +26,8 @@ window.SALTY_DATA = {
       niche: "Мебель и кухни · Производство на заказ",
       title: "От чернового бетона до готовой дизайнерской кухни в одном ракурсе",
       desc: "Точная фиксация камеры и геометрии помещения: клиент видит, как пустые стены превращаются в законченное архитектурное пространство с выверенным светом и фактурой фасадов.",
-      beforeImg: "./assets/ba/telei_before.jpg",
-      afterImg: "./assets/ba/telei_after.jpg",
+      beforeImg: "./assets/ba/telei_before.jpg?v=ba-2",
+      afterImg: "./assets/ba/telei_after.jpg?v=ba-2",
       beforeLabel: "ДО · Черновой бетон",
       afterLabel: "ПОСЛЕ · Готовая кухня",
       specs: [
@@ -60,8 +60,8 @@ window.SALTY_DATA = {
       niche: "Дизайн интерьеров · Архитектура",
       title: "Мгновенное оживление серого 3D-макета в живой свет и материю",
       desc: "Последовательное включение освещения, объектов и материалов. Формат с максимальным удержанием внимания для архитектурных и интерьерных проектов.",
-      beforeImg: "./assets/ba/shader_before.jpg",
-      afterImg: "./assets/ba/shader_after.jpg",
+      beforeImg: "./assets/ba/shader_before.jpg?v=ba-2",
+      afterImg: "./assets/ba/shader_after.jpg?v=ba-2",
       beforeLabel: "ДО · Серый 3D-макет",
       afterLabel: "ПОСЛЕ · Живой свет",
       specs: [
@@ -162,7 +162,7 @@ window.SALTY_DATA = {
       id: "villa-interior",
       num: "04",
       featured: true,
-      isNew: true,
+      isNew: false,
       category: "architecture",
       categoryLabel: "Архитектура и дома",
       title: "Вилла у воды · Утренний тур",
@@ -179,7 +179,7 @@ window.SALTY_DATA = {
       id: "telei-build",
       num: "05",
       featured: true,
-      isNew: true,
+      isNew: false,
       category: "bespoke",
       categoryLabel: "Мебель и кухни",
       title: "Из бетона в готовую кухню",
@@ -196,7 +196,7 @@ window.SALTY_DATA = {
       id: "shader-toggle",
       num: "06",
       featured: true,
-      isNew: true,
+      isNew: false,
       category: "interiors",
       categoryLabel: "Интерьеры",
       title: "От 3D-макета к живому свету",
@@ -207,13 +207,13 @@ window.SALTY_DATA = {
       task: "Создать сверхкороткий зацикленный 7-секундный формат с досматриваемостью выше 100%.",
       result: "Точный и чистый ролик для органического роста и привлечения заявок на дизайн-проекты.",
       video: "./assets/videos/shader-toggle.mp4",
-      poster: "./assets/posters/shader-toggle.jpg?v=poster-2"
+      poster: "./assets/posters/shader-toggle.jpg?v=poster-3"
     },
     {
       id: "case-0728a",
       num: "07",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "interiors",
       categoryLabel: "Интерьеры",
       title: "Утро в мастер-спальне",
@@ -230,7 +230,7 @@ window.SALTY_DATA = {
       id: "hallway-styles",
       num: "08",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "interiors",
       categoryLabel: "Интерьеры",
       title: "Восемь стилей одной прихожей",
@@ -247,7 +247,7 @@ window.SALTY_DATA = {
       id: "case-ex1",
       num: "09",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "bespoke",
       categoryLabel: "Мебель и кухни",
       title: "Сборка кухни-гостиной · 60 к/с",
@@ -264,7 +264,7 @@ window.SALTY_DATA = {
       id: "product-lamp",
       num: "10",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "bespoke",
       categoryLabel: "Мебель и кухни",
       title: "От чертежа к пространству",
@@ -281,7 +281,7 @@ window.SALTY_DATA = {
       id: "modular-choice",
       num: "11",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "architecture",
       categoryLabel: "Архитектура и дома",
       title: "Девять модульных домов на участке",
@@ -298,7 +298,7 @@ window.SALTY_DATA = {
       id: "classic-kitchen",
       num: "12",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "bespoke",
       categoryLabel: "Мебель и кухни",
       title: "Неоклассическая кухня на заказ",
@@ -315,7 +315,7 @@ window.SALTY_DATA = {
       id: "kelo-craft",
       num: "13",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "spa",
       categoryLabel: "Бани Кело и SPA",
       title: "Анатомия бревна Кело · 320 лет",
@@ -332,7 +332,7 @@ window.SALTY_DATA = {
       id: "case-0111",
       num: "14",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "spa",
       categoryLabel: "Бани Кело и SPA",
       title: "Интерьер из бревна · Контраст уровня",
@@ -349,7 +349,7 @@ window.SALTY_DATA = {
       id: "telei-styles",
       num: "15",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "bespoke",
       categoryLabel: "Мебель и кухни",
       title: "Четыре эстетики пространства",
@@ -366,7 +366,7 @@ window.SALTY_DATA = {
       id: "vera-overadesign",
       num: "16",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "interiors",
       categoryLabel: "Интерьеры",
       title: "Свет и материя в интерьере",
@@ -383,7 +383,7 @@ window.SALTY_DATA = {
       id: "case-scenary7",
       num: "17",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "spa",
       categoryLabel: "Бани Кело и SPA",
       title: "Дыхание сосны Кело",
@@ -400,7 +400,7 @@ window.SALTY_DATA = {
       id: "sokol-winter",
       num: "18",
       featured: false,
-      isNew: true,
+      isNew: false,
       category: "architecture",
       categoryLabel: "Архитектура и дома",
       title: "Зимняя сборка загородного дома",
@@ -466,52 +466,6 @@ window.SALTY_DATA = {
     }
   ],
 
-  formats: [
-    {
-      num: "01",
-      tag: "Индивидуальная задача",
-      name: "Флагманский фильм",
-      lead: "Имиджевый или рекламный ролик для главного экрана сайта, презентации проекта или запуска кампании.",
-      timeline: "2–4 дня",
-      items: [
-        "Режиссура, сценарий и визуальный хук первых секунд",
-        "Утверждение ключевых кадров до запуска анимации",
-        "Точная фиксация архитектуры, фасадов и материалов",
-        "Объёмный саунд-дизайн, озвучка и мастер 9:16 / 16:9"
-      ],
-      cta: "Обсудить фильм"
-    },
-    {
-      num: "02",
-      tag: "Рекомендуемый формат",
-      featured: true,
-      name: "Бренд-серия",
-      lead: "Пакет из 3–5 разноплановых роликов в едином визуальном коде под коллекцию, ЖК или дизайн-студию.",
-      timeline: "5–10 дней",
-      items: [
-        "Микс форматов: До/После, 3D-оживление, атмосферный тур",
-        "Единая цветокоррекция, типографика и бренд-финалы",
-        "Адаптация под Reels, Shorts, VK Клипы и экраны шоурума",
-        "Личная работа с автором напрямую, без менеджеров"
-      ],
-      cta: "Запросить серию"
-    },
-    {
-      num: "03",
-      tag: "Постоянное партнёрство",
-      name: "Студийный ретейнер",
-      lead: "Системный ежемесячный выпуск 8–10 премиальных роликов для стабильного присутствия и заявок.",
-      timeline: "Ежемесячно",
-      items: [
-        "Разработка контент-стратегии и сценарного плана",
-        "Приоритетный производственный слот и ритмичная сдача",
-        "Вариативные концовки под акции и презентации объектов",
-        "Индивидуальные условия и закрытый канал связи"
-      ],
-      cta: "Обсудить партнёрство"
-    }
-  ],
-
   method: [
     {
       num: "01",
@@ -550,11 +504,11 @@ window.SALTY_DATA = {
     },
     {
       q: "Можно ли увидеть качество на нашем объекте до большого заказа?",
-      a: "Да. Для первого знакомства могу подготовить короткий тестовый фрагмент на материале вашего объекта — напишите в Telegram @saltybar."
+      a: "Да. Для первого знакомства могу подготовить короткий тестовый фрагмент до 10 секунд на материале вашего объекта — напишите в Telegram @saltybar, согласуем формат и условия."
     },
     {
       q: "Подходят ли ролики для коммерческой рекламы и экранов в офисе продаж?",
-      a: "Да. Вы получаете чистые мастер-файлы высокого разрешения (включая 60 к/с при необходимости) с полными коммерческими правами для любых площадок."
+      a: "Да. Вы получаете чистые мастер-файлы в Full HD / 4K (включая 60 к/с при необходимости) с полными коммерческими правами для любых площадок."
     }
   ]
 };
