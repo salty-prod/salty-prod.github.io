@@ -1425,7 +1425,6 @@ function initArchive(openLightboxById) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'work-card';
-    card.setAttribute('aria-label', `Смотреть кейс: ${item.title}`);
 
     const hoverSrc = previewById.get(item.id) || item.video;
 

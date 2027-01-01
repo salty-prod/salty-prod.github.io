@@ -1949,7 +1949,7 @@ progress.loading-spinner:indeterminate {
   backdrop-filter: blur(8px);
 }
 
-.work-card__badge--new { background: var(--hot-fill); color: #ffffff; }
+.work-card__badge--new { background: var(--hot-fill-hi); color: #ffffff; }
 
 .work-card__play {
   position: absolute;
@@ -2008,8 +2008,8 @@ progress.loading-spinner:indeterminate {
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes card-rise {
-      from { opacity: 0.22; translate: 0 32px; scale: 0.96; }
-      to   { opacity: 1;    translate: 0 0;    scale: 1; }
+      from { translate: 0 32px; scale: 0.96; }
+      to   { translate: 0 0;    scale: 1; }
     }
     .work-card {
       animation: card-rise auto linear backwards;

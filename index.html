@@ -47,7 +47,23 @@
     .intro-shutter__track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#ff4a1f 0%,#ff7a4d 100%);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
   </style>
 
-  <link rel="stylesheet" href="./styles.css?v=portal-32">
+  <link rel="stylesheet" href="./styles.css?v=portal-33">
+
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "urls": [
+            "/ozhivlenie-3d-renderov/",
+            "/video-dlya-zastroishikov/",
+            "/video-dlya-mebeli/",
+            "/video-dlya-ban-kelo/"
+          ],
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 
   <script type="importmap">
     {
@@ -68,7 +84,7 @@
 
     ym(115082069, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
   </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/115082069" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115082069" width="1" height="1" style="position:absolute; left:-9999px;" alt=""></div></noscript>
   <!-- /Yandex.Metrika counter -->
 
   <script type="application/ld+json">
@@ -88,7 +104,11 @@
         "name": "Россия"
       },
       "sameAs": [
-        "https://t.me/saltybar"
+        "https://t.me/saltybar",
+        "https://dprofile.ru/saltystudio",
+        "https://www.behance.net/kilkarulit",
+        "https://tenchat.ru/salty",
+        "https://vc.ru/id6235819"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -502,8 +522,10 @@
         <!-- Expanding Architectural Arch Window -->
         <div class="portal__frame" id="portalFrame">
           <picture class="portal__still" aria-hidden="true">
+            <source media="(min-width: 821px) and (orientation: landscape)" srcset="./atelier/sardegna.webp" type="image/webp">
             <source media="(min-width: 821px) and (orientation: landscape)" srcset="./atelier/sardegna.jpg">
-            <img src="./atelier/sardegna-mobile.jpg?v=arch-1" width="720" height="1280" alt="Современная загородная вилла — архитектурный кадр SALTY STUDIO" loading="eager">
+            <source srcset="./atelier/sardegna-mobile.webp" type="image/webp">
+            <img src="./atelier/sardegna-mobile.jpg?v=arch-1" width="720" height="1280" alt="Современная загородная вилла — архитектурный кадр SALTY STUDIO" loading="eager" fetchpriority="high" decoding="async">
           </picture>
           <video
             id="portalVideo"
@@ -619,9 +641,9 @@
             <canvas id="compareCanvas" class="compare__gl-canvas"></canvas>
 
             <!-- CSS fallback images (hidden automatically when WebGL activates) -->
-            <img class="compare__img compare__img--after" id="compareAfterImg" src="./assets/ba/telei_after.jpg?v=ba-2" alt="После — готовый кадр" loading="lazy" decoding="async" draggable="false">
+            <img class="compare__img compare__img--after" id="compareAfterImg" src="./assets/ba/telei_after.jpg?v=ba-2" width="1080" height="1920" alt="После — готовый кадр" loading="lazy" decoding="async" draggable="false">
             <div class="compare__before-clip" id="compareBeforeClip">
-              <img class="compare__img compare__img--before" id="compareBeforeImg" src="./assets/ba/telei_before.jpg?v=ba-2" alt="До — исходник объекта" loading="lazy" decoding="async" draggable="false">
+              <img class="compare__img compare__img--before" id="compareBeforeImg" src="./assets/ba/telei_before.jpg?v=ba-2" width="1080" height="1920" alt="До — исходник объекта" loading="lazy" decoding="async" draggable="false">
             </div>
 
             <div class="compare__badges">
@@ -721,7 +743,7 @@
         </div>
 
         <div class="archive__grid" id="archiveGrid">
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Резиденция из сухостоя Кело">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/kelo-residence.jpg?v=poster-2" alt="Резиденция из сухостоя Кело — Имиджевый микро-фильм: от величественного фасада до живого огня камина" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -735,7 +757,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Чёрный мрамор и тёплый минимализм">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/marble-minimal.jpg?v=poster-2" alt="Чёрный мрамор и тёплый минимализм — Архитектурный обзор резиденции: гостиная, камень и золотая сантехника" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -749,7 +771,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Деревянное шале · Тур 60 к/с">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/kres-l75.jpg?v=poster-2" alt="Деревянное шале · Тур 60 к/с — Сверхплавный кино-пролёт по загородной резиденции, террасе и второму свету" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -763,7 +785,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Вилла у воды · Утренний тур">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/villa-interior.jpg?v=poster-2" alt="Вилла у воды · Утренний тур — Современный загородный дом: фасад, двухсветная гостиная с камином и бассейн" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -776,7 +798,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Из бетона в готовую кухню">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/telei-build.jpg?v=poster-2" alt="Из бетона в готовую кухню — Бесшовная трансформация чернового помещения в законченную кухню-гостиную" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -789,7 +811,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: От 3D-макета к живому свету">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/shader-toggle.jpg?v=poster-3" alt="От 3D-макета к живому свету — Поэтапная смена освещения, мебели и фактуры натурального дерева в одном ракурсе" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -802,7 +824,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Утро в мастер-спальне">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/case-0728a.jpg?v=poster-2" alt="Утро в мастер-спальне — Приватная спальня, подсвеченная гардеробная и зона отдыха в мягком утреннем свете" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -815,7 +837,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Восемь стилей одной прихожей">
+          <button type="button" class="work-card">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/hallway-styles.jpg?v=poster-2" alt="Восемь стилей одной прихожей — Неподвижная камера и мгновенная смена 8 отделок: от терракоты и дерева до чёрного мрамора" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -828,7 +850,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Сборка кухни-гостиной · 60 к/с" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/case-ex1.jpg?v=poster-2" alt="Сборка кухни-гостиной · 60 к/с — Плавный таймлапс превращения пустой комнаты в готовое пространство с кухней и обеденной зоной" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -841,7 +863,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: От чертежа к пространству" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/product-lamp.jpg?v=poster-2" alt="От чертежа к пространству — 3D-разборка дизайнерского светильника из травертина и стали с переходом в солнечный интерьер" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -854,7 +876,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Девять модульных домов на участке" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/modular-choice.jpg?v=poster-2" alt="Девять модульных домов на участке — Интерактивный формат смены 9 проектов и сезонов на одном участке — от лета до снежной зимы" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -867,7 +889,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Неоклассическая кухня на заказ" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/classic-kitchen.jpg?v=poster-2" alt="Неоклассическая кухня на заказ — Детальный видео-тур по резным фасадам, витражному стеклу, порталу и мраморному полу" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -880,7 +902,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Анатомия бревна Кело · 320 лет" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/kelo-craft.jpg?v=poster-2" alt="Анатомия бревна Кело · 320 лет — Экспертный ролик с картой и инфографикой: чем карельский сухостой отличается от обычной сосны" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -893,7 +915,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Интерьер из бревна · Контраст уровня" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/case-0111.jpg?v=poster-2" alt="Интерьер из бревна · Контраст уровня — Сверхплавный обзор живых интерьеров сруба: парная, камин и массивная дубовая столовая" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -906,7 +928,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Четыре эстетики пространства" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/telei-styles.jpg?v=poster-2" alt="Четыре эстетики пространства — Смена 4 концепций — от тёплого дуба до неоклассики — в единой точке камеры" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -919,7 +941,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Свет и материя в интерьере" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/vera-overadesign.jpg?v=poster-2" alt="Свет и материя в интерьере — Оживление 3D-интерьера с послойным включением света, мебели и фактур" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -932,7 +954,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Дыхание сосны Кело" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/case-scenary7.jpg?v=poster-2" alt="Дыхание сосны Кело — Природная фактура сухостойного дерева в смене солнца, дождя и влажности" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -945,7 +967,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Зимняя сборка загородного дома" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/sokol-winter.jpg?v=poster-2" alt="Зимняя сборка загородного дома — Таймлапс возведения каркасного дома на заснеженном участке" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -958,7 +980,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Вилла у лесного пруда" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/02-pond-villa.jpg?v=poster-2" alt="Вилла у лесного пруда — Таймлапс строительства от пустого берега до вечернего света на воде" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -972,7 +994,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: Аэро-таймлапс: участок 10 соток" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/01-aerial-plot.jpg?v=poster-2" alt="Аэро-таймлапс: участок 10 соток — Полный цикл стройки дома, бани и ландшафта с высоты птичьего полёта" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -986,7 +1008,7 @@
               </div>
             </div>
           </button>
-          <button type="button" class="work-card" aria-label="Смотреть кейс: 3D-разрез и раскрытие планировки" hidden="until-found">
+          <button type="button" class="work-card" hidden="until-found">
             <div class="work-card__media">
               <img class="work-card__poster" src="./assets/posters/04-3d-cutaway.jpg?v=poster-2" alt="3D-разрез и раскрытие планировки — Архитектурный срез дома с мебелью и мягким закатным освещением" loading="lazy" decoding="async" width="720" height="1280">
               <div class="work-card__scrim"></div>
@@ -1368,6 +1390,6 @@
   <script defer src="./assets/vendor/lenis.min.js"></script>
   <script defer src="./assets/vendor/gsap.min.js"></script>
   <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="./app.js?v=portal-35"></script>
+  <script type="module" src="./app.js?v=portal-36"></script>
 </body>
 </html>
