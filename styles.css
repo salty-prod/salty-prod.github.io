@@ -2500,6 +2500,23 @@ progress.loading-spinner:indeterminate {
 .site-footer__right { display: flex; align-items: center; gap: 24px; }
 .site-footer__link { font-size: 14px; font-weight: 600; color: var(--soft); transition: color 0.2s ease; }
 .site-footer__link:hover { color: var(--ink); }
+.site-footer__niches {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.site-footer__niches a {
+  font-size: 12.5px;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+.site-footer__niches a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
 
 /* ==========================================================================
    NATIVE LIGHTBOX DIALOG (Italian Gallery Shell + Dark Video Theatre)
