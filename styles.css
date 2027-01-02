@@ -3174,7 +3174,7 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
 .cookie-pill__btn:active {
   transform: scale(0.96);
 }
-@media (max-width: 768px) {
+@media (max-width: 820px) {
   .cookie-pill {
     left: 50%;
     right: auto;
@@ -3193,7 +3193,7 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
     transform: translate3d(-50%, 8px, 0);
   }
   body:has(.mobile-cta-bar.is-visible) .cookie-pill {
-    bottom: calc(80px + env(safe-area-inset-bottom));
+    bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3202,7 +3202,7 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+@media (prefers-reduced-motion: reduce) and (max-width: 820px) {
   .cookie-pill,
   .cookie-pill.is-visible,
   .cookie-pill.is-hiding {
