@@ -11,7 +11,7 @@
     pill.setAttribute('role', 'region');
     pill.setAttribute('aria-label', 'Уведомление о cookie');
     pill.innerHTML =
-      '<span class="cookie-pill__text">Сайт использует <a class="cookie-pill__link" href="/privacy/">куки и Яндекс Метрику</a>.</span>' +
+      '<span class="cookie-pill__text">Сайт использует <a class="cookie-pill__link" href="/privacy/">куки</a>.</span>' +
       '<button type="button" class="cookie-pill__btn">ОК</button>';
 
     const btn = pill.querySelector('.cookie-pill__btn');
