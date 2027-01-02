@@ -3088,8 +3088,8 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
    ========================================================================== */
 .cookie-pill {
   position: fixed;
-  left: 20px;
-  bottom: 20px;
+  right: 20px;
+  bottom: 18px;
   z-index: 185;
   display: inline-flex;
   align-items: center;
@@ -3155,6 +3155,7 @@ dialog.lightbox[open]:not([data-closing])::backdrop {
 @media (max-width: 768px) {
   .cookie-pill {
     left: 50%;
+    right: auto;
     bottom: calc(14px + env(safe-area-inset-bottom));
     transform: translate3d(-50%, 10px, 0);
     width: max-content;
