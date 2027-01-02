@@ -2481,6 +2481,27 @@ progress.loading-spinner:indeterminate {
   letter-spacing: 0.05em;
 }
 
+.cta-final__alt {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.5;
+}
+
+.cta-final__email {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-hi);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.cta-final__email:hover {
+  color: var(--hot-ink);
+  text-decoration-color: var(--hot-ink);
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding-block: 28px;
